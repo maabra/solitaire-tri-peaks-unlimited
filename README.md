@@ -51,7 +51,7 @@ The first chapter introduces Gem Garden, the daily picnic, Lucky Wheel, albums, 
 | 7,000 / 8,600 | Fog / phase gates |
 | 9,600 | Color seals; final chapters combine the full ruleset |
 
-Helpers unlock through progress and obstacle discovery. Pip introduces places, explains tools, and offers a tip after repeated mistakes. Rewards are saved before their animations, so interrupted effects cannot duplicate prizes.
+Helpers unlock through progress and obstacle discovery. Tap Pip beside the cards (or press P) and he picks the best move he can see. He also explains blocked cards, warns about bombs, suggests how to save a stuck hand, and points out rewards that are waiting. Rewards are saved before their animations, so interrupted effects cannot duplicate prizes.
 
 ![Purchase confirmation, owned quantities and prices in the helper shop](docs/screenshots/shop.png)
 
