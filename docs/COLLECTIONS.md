@@ -13,11 +13,11 @@ Studio use this same identity. Chapter 101 begins another journey through the
 100 themes; later earned backs still add distinct ornamental seals. The project
 does not claim 4,800 independently painted scenes.
 
-New scene sheets: portrait-extra-00.png through portrait-extra-16.png. Three tall
-paintings per sheet; only the first column of the final sheet is used. New backs
-and tables: chapter-backs-0..3.png and chapter-tables-0..3.png. The first three
-sheets use 4×4 grids; the final sheet uses 2×2. These are original imagegen art,
-not filter variants or assets from the supplied reference games.
+Each chapter scene is its own file, maps/chapter-002.webp to chapter-100.webp. New
+backs: chapter-backs-0..3.png. The first three sheets use 4×4 grids; the final sheet
+uses 2×2. These are original imagegen art, not filter variants or assets from the
+supplied reference games. Tables are painted by table-art.mjs from a cloth color, a
+seamless material, a corner ornament and a woven motif; one row there describes each.
 
 Completing each 100-level chapter earns its matching card back and table. Existing
 unlocks retain their IDs. Automatic tables can follow special modes; a manually

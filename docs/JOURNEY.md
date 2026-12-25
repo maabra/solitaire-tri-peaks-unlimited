@@ -1,7 +1,7 @@
 # Connected journeys 2.2
 
 The first 51 chapters have independent original portrait paintings and thematic
-names. Seventeen `portrait-worlds-NN.png` sheets each contain three full-height
+names. They were first painted on seventeen sheets (now `maps/chapter-NNN.webp`), each with three full-height
 paintings. These are new scenes, without tint, mirror or filter variations.
 Chapters after 51 reuse that collection with numbered journey names. Travel Hub
 and postcards use the matching chapter picture.
