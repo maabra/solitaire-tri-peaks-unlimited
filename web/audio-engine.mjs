@@ -17,10 +17,12 @@ export class MeadowAudio {
  // Generate a short shaped noise sound for effects that need a non-tonal attack.
  noise(time,length=.09){const ctx=this.context,n=Math.ceil(ctx.sampleRate*length),buffer=ctx.createBuffer(1,n,ctx.sampleRate),data=buffer.getChannelData(0);let seed=7123;for(let i=0;i<n;i++){seed=(seed*16807)%2147483647;data[i]=(seed/2147483647*2-1)*Math.min(1,i/(ctx.sampleRate*.006))*(1-i/n)**2;}const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();src.buffer=buffer;filter.type='lowpass';filter.frequency.value=1100;filter.Q.value=.5;gain.gain.value=.018;src.connect(filter);filter.connect(gain);gain.connect(this.effects);this.voices.add(src);src.onended=()=>{this.voices.delete(src);src.disconnect();filter.disconnect();gain.disconnect();};src.start(time);src.stop(time+length);}
  // Choose and schedule the requested sound effect using the current effects volume.
- play(kind='card'){if(!this.context||this.context.state!=='running'||!this.settings().Sound||document.hidden)return;const t=this.context.currentTime;
+ play(kind='card',streak=0){if(!this.context||this.context.state!=='running'||!this.settings().Sound||document.hidden)return;const t=this.context.currentTime;
   const notes={click:[740],card:[660,880],draw:[392,523],coin:[1047,1319,1568],win:[523,659,784,1047],gem:[784,988,1175],helper:[440,659,880],error:[196,185],reveal:[523,784,1047],wheel:[880,988,1175]}[kind]??[660];
   if(kind==='card'||kind==='draw')this.noise(t,.045);
-  notes.forEach((f,i)=>this.tone(f,t+i*.065,kind==='win'?.65:kind==='card'||kind==='draw'?.15:.2,kind==='click'?.035:kind==='card'||kind==='draw'?.045:.065,'sine'));
+  // Each card in a streak sounds one major-scale step higher, up to an octave.
+  const lift=kind==='card'?2**([0,2,4,5,7,9,11,12][Math.max(0,Math.min(7,streak-1))]/12):1;
+  notes.forEach((f,i)=>this.tone(f*lift,t+i*.065,kind==='win'?.65:kind==='card'||kind==='draw'?.15:.2,kind==='click'?.035:kind==='card'||kind==='draw'?.045:.065,'sine'));
  }
  // Schedule the next portion of scene music against the audio clock.
  schedule(until=null){if(!this.context||document.hidden)return;const ctx=this.context;if(!this.settings().Music){this.next=ctx.currentTime+.1;return;}if(this.next<ctx.currentTime)this.next=ctx.currentTime+.05;const beat=this.scene==='gems'?.32:.42;

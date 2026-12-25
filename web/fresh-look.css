@@ -1,0 +1,2175 @@
+/* Meadow Peaks 2.6: the carved-wood and parchment look shared by every screen.
+   This sheet loads last, inside a cascade layer. For !important declarations, a layer wins over
+   unlayered sheets whatever their selector weight, so these rules replace the older skins without
+   longer and longer selectors. Do not mark transform, opacity or animated filters here: an
+   !important value would also stop card flights and other animations. */
+@layer fresh-look{
+ :root{--ink-deep:#4a2812;--ink-soft:#76502f;--violet:#8a4d20;--violet-deep:#6b3514;--panel:#fffaf0;--panel-warm:#ffedc9;--gold-line:#ffc83d;--go-top:#9be32f;--go:#46a80f;--go-edge:#2b730a;--go-ink:#1f5207}
+ /* Buttons: one glossy, thick-edged family. Green always means "go". */
+ :is(#app,#dialog,#context-help,body>header) button:where(:not(.card,.gem,.story-node,.road-destination,.chapter-gate,.bird-help,.pip-home-chat,.brand,.memory-tile,.hidden-tile,.uncovered,.bingo-cell,.trail-space,.map-icon,.goal-row,.rescue-open,.rescue-option,.event-tile,.album-category,[data-action^="gem:"],[data-action^="hunt:"],[data-action^="bingo:"])){
+  border:2px solid #fff6 !important;
+  border-radius:16px !important;
+  background:linear-gradient(#8a6cf5,#5b3fd6 55%,#4c31c2) !important;
+  box-shadow:0 4px 0 #5a2f12,0 7px 10px #2e160640,inset 0 2px #ffffff59 !important;
+  color:#fff !important;
+  text-shadow:0 1px 2px #2e1606aa !important;
+  font-weight:900 !important;
+ }
+ :is(#app,#dialog,#context-help,body>header) button:is(.primary,.story-play,.help-done,.shop-buy,.picnic-claim,[data-action=spinWheel],[data-action=timedWheel],[data-action^=claim],[data-action^=collect]){
+  background:linear-gradient(#a6ea3c,#5cbb1b 52%,#46a80f) !important;
+  box-shadow:0 5px 0 var(--go-edge),0 9px 14px #2e160640,inset 0 2px #ffffff8c !important;
+  color:#fff !important;
+  text-shadow:0 2px 0 var(--go-ink),0 0 3px var(--go-ink) !important;
+ }
+ :is(#app,#dialog,#context-help) :is(.menu-navigation button,.activity-tabs button,.related-places button,.preview-back,[data-action=backMap],[data-action=menuBack],[data-action=export],[data-action=import]){
+  background:linear-gradient(#fff,#f6e3b8) !important;
+  border-color:#c79a5e !important;
+  box-shadow:0 3px 0 #b98d55,inset 0 1px #fff !important;
+  color:var(--ink-deep) !important;
+  text-shadow:none !important;
+ }
+ :is(#app,#dialog,#context-help) :is(.activity-tabs,.menu-navigation) button[aria-current],.surface-choices button[aria-pressed=true]{
+  background:linear-gradient(#ffe57a,#ffbf2e) !important;
+  border-color:#fff1b0 !important;
+  box-shadow:0 3px 0 #c98210,inset 0 1px #fff !important;
+  color:#4a2a00 !important;
+  text-shadow:none !important;
+ }
+ :is(#app,#dialog,#context-help) button:disabled:where(:not(.card,.gem,.story-node,.memory-tile,.hidden-tile,.uncovered)){
+  background:linear-gradient(#e4e0ee,#c9c3da) !important;
+  border-color:#fff8 !important;
+  box-shadow:0 3px 0 #a59db9 !important;
+  color:#5d5674 !important;
+  text-shadow:none !important;
+  cursor:default !important;
+ }
+ #dialog button.shell-close,#context-help .help-close{
+  display:grid !important;
+  place-items:center !important;
+  border:3px solid #fff !important;
+  border-radius:50% !important;
+  background:linear-gradient(#ff8b7a,#e8364a) !important;
+  box-shadow:0 4px 0 #a01630,0 6px 10px #2e160640 !important;
+  color:#fff !important;
+  text-shadow:0 1px 2px #7a0f22 !important;
+  font-size:24px !important;
+ }
+ #app .info-button,#dialog .info-button{
+  min-width:22px !important;
+  width:22px !important;
+  min-height:22px !important;
+  height:22px !important;
+  padding:0 !important;
+  border:2px solid #fff !important;
+  border-radius:50% !important;
+  background:#3aa6f2 !important;
+  box-shadow:0 2px 0 #1d6eb0 !important;
+  color:#fff !important;
+  font:900 13px/1 var(--font-ui) !important;
+ }
+ /* The scene fills the cabinet. The old carved rails and ornaments are gone. */
+ body::after,#frame-ornaments,#app .map-picture-frame,#app .map-viewport::before,.map-dock::before,.map-dock::after{
+  display:none !important;
+ }
+ body{
+  box-shadow:0 0 0 3px #ffffff40,0 24px 80px #2a150899 !important;
+  border-radius:18px !important;
+ }
+ /* Header: resource pills over the scene. */
+ body>header,body.playing>header,body.adventure>header,body.at-home>header{
+  height:72px !important;
+  min-height:72px !important;
+  padding:12px 22px !important;
+  background:none !important;
+  border:0 !important;
+  box-shadow:none !important;
+ }
+ body>header .brand{
+  font:800 27px/1 var(--font-display) !important;
+  color:#fff !important;
+  text-shadow:0 3px 0 #5a2f12,0 0 6px #5a2f12,0 0 2px #5a2f12 !important;
+  background:none !important;
+  border:0 !important;
+  box-shadow:none !important;
+ }
+ body>header .brand small{
+  display:none !important;
+ }
+ body>header nav{
+  gap:14px !important;
+  height:48px !important;
+ }
+ body>header nav>button{
+  height:44px !important;
+  min-height:44px !important;
+  border-radius:24px !important;
+ }
+ body>header nav>button:not(.wallet,.heart-counter){
+  width:44px !important;
+  min-width:44px !important;
+  padding:0 !important;
+  border-radius:50% !important;
+ }
+ body>header nav .heart-counter,body>header nav .wallet{
+  position:relative !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  min-width:96px !important;
+  padding:4px 16px 4px 44px !important;
+  border:2px solid #ffffff73 !important;
+  background:linear-gradient(#3f2110f2,#6a3d1df2) !important;
+  box-shadow:0 3px 8px #2a150866,inset 0 2px 5px #0006 !important;
+  color:#fff !important;
+  font:900 19px/1 var(--font-ui) !important;
+ }
+ body>header nav .wallet{
+  min-width:158px !important;
+  padding-right:44px !important;
+ }
+ body>header nav :is(.heart-counter,.wallet)>.game-icon{
+  position:absolute !important;
+  left:-8px !important;
+  top:-5px !important;
+  width:50px !important;
+  height:50px !important;
+  filter:drop-shadow(0 3px 2px #2a150880) !important;
+ }
+ body>header nav .wallet>small{
+  position:absolute !important;
+  right:5px !important;
+  top:5px !important;
+  width:30px !important;
+  height:30px !important;
+  display:grid !important;
+  place-items:center !important;
+  border-radius:50% !important;
+  background:linear-gradient(#a6ea3c,#46a80f) !important;
+  box-shadow:0 2px 0 var(--go-edge),inset 0 1px #fff9 !important;
+  color:#fff !important;
+  font:900 22px/1 var(--font-ui) !important;
+  text-shadow:0 1px var(--go-ink) !important;
+ }
+ /* Map: full scene, open places left, rewards right, one big way forward. */
+ #app .map-viewport{
+  background:#7ec850 !important;
+ }
+ #app .map-viewport>.chapter-ribbon{
+  top:12px !important;
+  left:50% !important;
+  width:372px !important;
+  height:auto !important;
+  padding:8px 20px 12px !important;
+  border:3px solid #fff !important;
+  border-radius:22px !important;
+  background:url('assets/wood/planks.png') center/840px auto !important;
+  box-shadow:0 4px 0 #5a2f12,0 10px 20px #2a15084d !important;
+  color:#fff !important;
+ }
+ #app .chapter-ribbon::before,#app .chapter-ribbon::after{
+  display:none !important;
+ }
+ #app .chapter-ribbon h1{
+  margin:1px 0 7px !important;
+  color:#fff !important;
+  font:800 23px/1.1 var(--font-display) !important;
+  text-shadow:0 2px 0 #5a2f12 !important;
+ }
+ #app .chapter-ribbon .map-chapter-top{
+  justify-content:center !important;
+  color:#ffe9bd !important;
+ }
+ #app .chapter-ribbon .map-chapter-top>.game-icon{
+  display:none !important;
+ }
+ #app .chapter-ribbon small{
+  color:#ffe9bd !important;
+  font-size:12px !important;
+ }
+ #app .chapter-ribbon .chapter-footer{
+  position:relative !important;
+  inset:auto !important;
+  width:auto !important;
+  height:20px !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  background:none !important;
+  box-shadow:none !important;
+  transform:none !important;
+ }
+ #app .chapter-footer p{
+  position:absolute !important;
+  inset:0 !important;
+  z-index:1 !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  gap:3px !important;
+  margin:0 !important;
+  padding:0 8px !important;
+  color:#fff !important;
+  font:900 13px/1 var(--font-ui) !important;
+  text-shadow:0 1px 2px #2e1606 !important;
+ }
+ #app .chapter-footer p>span:first-child{
+  margin-right:auto !important;
+ }
+ #app .chapter-progress{
+  width:100% !important;
+  height:20px !important;
+  margin:0 !important;
+  border:2px solid #fff9 !important;
+  border-radius:12px !important;
+  background:#4a2812 !important;
+  overflow:hidden !important;
+ }
+ #app .chapter-progress>i{
+  display:block !important;
+  height:100% !important;
+  border-radius:10px !important;
+  background:linear-gradient(#ffe57a,#ffab1f) !important;
+ }
+ #app .map-viewport>.map-dock{
+  left:12px !important;
+  top:78px !important;
+  bottom:18px !important;
+  width:112px !important;
+  padding:0 !important;
+  border:0 !important;
+  background:none !important;
+  box-shadow:none !important;
+ }
+ #app .map-dock-scroll{
+  align-items:center !important;
+  gap:8px !important;
+  padding:12px 6px !important;
+  scrollbar-width:none !important;
+ }
+ #app .map-viewport>.map-dock .map-icon{
+  position:relative !important;
+  width:92px !important;
+  min-height:88px !important;
+  padding:0 !important;
+  border:0 !important;
+  background:none !important;
+  box-shadow:none !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+ }
+ #app .map-dock .map-icon>.game-icon{
+  box-sizing:border-box !important;
+  width:66px !important;
+  height:66px !important;
+  padding:8px !important;
+  margin:0 !important;
+  border:3px solid #fff !important;
+  border-radius:50% !important;
+  background:radial-gradient(circle at 35% 25%,#a5e8ff,#2f9df0 75%) !important;
+  box-shadow:0 4px 0 #1767b3,0 7px 10px #2a15084d !important;
+ }
+ #app .map-dock .map-icon:nth-child(3n+2)>.game-icon{
+  background:radial-gradient(circle at 35% 25%,#ffd9a0,#ff8a2a 75%) !important;
+  box-shadow:0 4px 0 #b9520c,0 7px 10px #2a15084d !important;
+ }
+ #app .map-dock .map-icon:nth-child(3n)>.game-icon{
+  background:radial-gradient(circle at 35% 25%,#ffc4e1,#ee4f9b 75%) !important;
+  box-shadow:0 4px 0 #a3235f,0 7px 10px #2a15084d !important;
+ }
+ #app .map-dock .map-icon.locked-feature>.game-icon{
+  background:radial-gradient(circle at 35% 25%,#e9ecf6,#9aa5c4 75%) !important;
+  box-shadow:0 4px 0 #66718f,0 7px 10px #2a15084d !important;
+ }
+ #app .map-viewport .map-dock .map-icon small{
+  margin-top:-8px !important;
+  z-index:1 !important;
+  padding:3px 8px !important;
+  border-radius:10px !important;
+  background:#4a2812 !important;
+  color:#fff !important;
+  font:800 12px/1.15 var(--font-ui) !important;
+  text-shadow:none !important;
+  white-space:nowrap !important;
+ }
+ #app .map-dock .feature-lock{
+  position:absolute !important;
+  inset:auto !important;
+  top:0 !important;
+  right:-4px !important;
+  width:auto !important;
+  height:auto !important;
+  padding:3px 7px !important;
+  border:2px solid #fff !important;
+  border-radius:10px !important;
+  background:#7a5230 !important;
+  color:#fff !important;
+  font:900 11px/1 var(--font-ui) !important;
+ }
+ #app .map-dock .activity-ready{
+  top:-2px !important;
+  right:6px !important;
+  border:2px solid #fff !important;
+  background:#e8364a !important;
+  color:#fff !important;
+ }
+ #app .map-viewport>.map-companion{
+  right:252px !important;
+  bottom:22px !important;
+  width:112px !important;
+  z-index:6 !important;
+ }
+ #app .map-companion .pip-sprite{
+  width:112px !important;
+  height:112px !important;
+  filter:drop-shadow(0 5px 4px #2a150859) !important;
+ }
+ #app .map-viewport>.next-goals{
+  position:fixed !important;
+  right:16px !important;
+  top:84px !important;
+  z-index:6 !important;
+  width:262px !important;
+ }
+ #app .map-viewport>.map-controls{
+  left:50% !important;
+  bottom:18px !important;
+  display:flex !important;
+  align-items:center !important;
+  gap:14px !important;
+  padding:0 !important;
+  border:0 !important;
+  background:none !important;
+  box-shadow:none !important;
+ }
+ #app .map-controls .story-play{
+  min-width:290px !important;
+  min-height:82px !important;
+  padding:6px 26px !important;
+  border:3px solid #f0ffd0 !important;
+  border-radius:28px !important;
+  gap:12px !important;
+ }
+ #app .map-controls .story-play>.game-icon{
+  width:46px !important;
+  height:46px !important;
+  display:none !important;
+ }
+ #app .map-controls .story-play>span:not(.game-icon){
+  display:grid !important;
+  font:800 34px/1 var(--font-display) !important;
+  text-align:center !important;
+ }
+ #app .map-controls .story-play small{
+  margin-top:5px !important;
+  color:#123d02 !important;
+  font:900 14px/1.1 var(--font-ui) !important;
+  text-shadow:none !important;
+ }
+ #app .map-controls :is(.map-travel,.map-locate){
+  width:64px !important;
+  min-width:64px !important;
+  height:64px !important;
+  min-height:64px !important;
+  padding:0 !important;
+  border:3px solid #fff !important;
+  border-radius:50% !important;
+ }
+ #app .map-controls .map-travel{
+  display:grid !important;
+  place-items:center !important;
+  background:linear-gradient(#5cc6ff,#1d86dd) !important;
+  box-shadow:0 4px 0 #125a99,0 7px 10px #2a15084d !important;
+ }
+ #app .map-controls .map-travel small{
+  display:none !important;
+ }
+ #app .map-controls :is(.map-travel,.map-locate)>.game-icon{
+  width:42px !important;
+  height:42px !important;
+ }
+ /* Reward list, shared by the map and the win screen. */
+ .next-goals{
+  box-sizing:border-box !important;
+  display:grid !important;
+  gap:8px !important;
+  padding:12px !important;
+  border:3px solid #fff !important;
+  border-radius:22px !important;
+  background:linear-gradient(#fffdf6f5,#ffefcff5) !important;
+  box-shadow:0 8px 22px #2a150840 !important;
+  color:var(--ink-deep) !important;
+  text-align:left !important;
+ }
+ .next-goals>h2{
+  margin:0 0 2px !important;
+  color:var(--violet-deep) !important;
+  font:800 19px/1 var(--font-display) !important;
+  text-align:center !important;
+ }
+ .next-goals .goal-row{
+  box-sizing:border-box !important;
+  width:100% !important;
+  min-height:62px !important;
+  display:grid !important;
+  grid-template-columns:44px minmax(0,1fr) auto !important;
+  align-items:center !important;
+  gap:9px !important;
+  padding:7px 9px !important;
+  border:2px solid #f2dcae !important;
+  border-radius:16px !important;
+  background:#fff !important;
+  color:var(--ink-deep) !important;
+  text-align:left !important;
+  text-shadow:none !important;
+  box-shadow:none !important;
+ }
+ .next-goals .goal-row>.game-icon{
+  width:44px !important;
+  height:44px !important;
+ }
+ .next-goals .goal-row strong{
+  display:block !important;
+  font:900 15px/1.15 var(--font-ui) !important;
+ }
+ .next-goals .goal-row small{
+  display:block !important;
+  margin-top:2px !important;
+  color:var(--ink-soft) !important;
+  font:700 12px/1.2 var(--font-ui) !important;
+ }
+ .next-goals .goal-row.is-ready{
+  grid-template-columns:44px minmax(0,1fr) !important;
+  border-color:#ffb91f !important;
+  background:linear-gradient(#fff6c9,#ffe07a) !important;
+  box-shadow:0 3px 0 #d9930f !important;
+ }
+ .next-goals .is-ready em{
+  grid-column:1/-1 !important;
+  padding:7px !important;
+  border-radius:11px !important;
+  background:linear-gradient(#a6ea3c,#46a80f) !important;
+  box-shadow:0 3px 0 var(--go-edge),inset 0 1px #fff9 !important;
+  color:#fff !important;
+  font:900 15px/1 var(--font-ui) !important;
+  text-align:center !important;
+  text-shadow:0 1px 2px var(--go-ink),0 0 2px var(--go-ink) !important;
+ }
+ .goal-bar{
+  position:relative !important;
+  display:block !important;
+  height:16px !important;
+  margin-top:5px !important;
+  border-radius:9px !important;
+  background:#dcc79c !important;
+  overflow:hidden !important;
+ }
+ .goal-bar>i{
+  position:absolute !important;
+  inset:0 auto 0 0 !important;
+  border-radius:9px !important;
+  background:linear-gradient(#ffd75e,#ffa51f) !important;
+ }
+ .goal-bar>b{
+  position:absolute !important;
+  inset:0 !important;
+  color:var(--ink-deep) !important;
+  font:900 11px/16px var(--font-ui) !important;
+  text-align:center !important;
+ }
+ /* Table: the level bar shares the header row, so the cards get the space. */
+ body.playing>header .brand{
+  visibility:hidden !important;
+ }
+ body.playing #app{
+  height:648px !important;
+  max-width:1280px !important;
+  padding:0 14px 12px !important;
+ }
+ body.playing #app>.subhead{
+  position:fixed !important;
+  left:18px !important;
+  top:8px !important;
+  z-index:5 !important;
+  width:800px !important;
+  height:58px !important;
+  min-height:58px !important;
+  margin:0 !important;
+  padding:0 !important;
+  display:flex !important;
+  justify-content:space-between !important;
+  border:0 !important;
+  background:none !important;
+  box-shadow:none !important;
+  color:#fff !important;
+ }
+ body.playing #app>.subhead>div:first-child{
+  display:flex !important;
+  align-items:center !important;
+  gap:12px !important;
+  padding:0 20px !important;
+  height:54px !important;
+  border:3px solid #fff !important;
+  border-radius:20px !important;
+  background:url('assets/wood/planks.png') center/840px auto !important;
+  box-shadow:0 4px 0 #5a2f12,0 8px 14px #2a150840 !important;
+ }
+ body.playing .subhead .chapter-chip{
+  display:none !important;
+ }
+ body.playing .subhead .level-heading{
+  color:#fff !important;
+  font:800 25px/1 var(--font-display) !important;
+  text-shadow:0 2px 0 #5a2f12 !important;
+ }
+ body.playing .subhead .level-heading b{
+  color:#ffe27a !important;
+ }
+ body.playing .subhead .level-heading>.game-icon{
+  display:none !important;
+ }
+ body.playing .subhead .hand-difficulty{
+  background:#e8364a !important;
+  color:#fff !important;
+  border-color:#fff !important;
+ }
+ body.playing .subhead .meta{
+  color:#fff !important;
+  font-size:15px !important;
+ }
+ body.playing .subhead .meta>span:not(.game-icon){
+  display:none !important;
+ }
+ body.playing .star-meter{
+  position:relative !important;
+  width:330px !important;
+  height:58px !important;
+  grid-template-rows:28px 14px !important;
+  gap:3px !important;
+  padding:4px 14px !important;
+  box-sizing:border-box !important;
+  border:3px solid #ffffffd9 !important;
+  border-radius:20px !important;
+  background:linear-gradient(#5b3318f2,#3f2110f2) !important;
+  box-shadow:0 6px 14px #2a150840 !important;
+ }
+ body.playing .star-meter .star-icons{
+  position:relative !important;
+  height:30px !important;
+  display:block !important;
+ }
+ body.playing .star-icons>b{
+  position:absolute !important;
+  top:0 !important;
+  width:34px !important;
+  height:34px !important;
+  translate:-50% 0 !important;
+ }
+ body.playing .star-icons>b:nth-child(1){
+  left:6% !important;
+ }
+ body.playing .star-icons>b:nth-child(2){
+  left:55.500% !important;
+ }
+ body.playing .star-icons>b:nth-child(3){
+  left:97% !important;
+ }
+ body.playing .star-icons .game-icon{
+  width:34px !important;
+  height:34px !important;
+ }
+ body.playing .star-icons>b:not(.earned) .game-icon{
+  filter:grayscale(1) brightness(.75) !important;
+ }
+ body.playing .star-meter .star-track{
+  height:14px !important;
+  border:2px solid #fff !important;
+  border-radius:9px !important;
+  background:#4a2812 !important;
+ }
+ body.playing .star-track>span{
+  background:linear-gradient(#ffe57a,#ffa51f) !important;
+ }
+ body.playing .star-meter>small{
+  position:absolute !important;
+  left:0 !important;
+  top:10px !important;
+  width:100% !important;
+  color:#fff !important;
+  font:900 12px/1 var(--font-ui) !important;
+  text-shadow:0 1px 3px #2e1606,0 0 3px #2e1606 !important;
+  padding-left:16% !important;
+  box-sizing:border-box !important;
+  text-align:left !important;
+ }
+ body.playing .board-shell,body.playing .board-shell.painted-table{
+  height:636px !important;
+  grid-template-columns:minmax(0,1fr) auto !important;
+  grid-template-rows:26px minmax(0,1fr) 28px 168px !important;
+  grid-template-areas:'effects tools' 'board tools' 'status tools' 'hand tools' !important;
+  gap:4px 12px !important;
+  padding:4px 4px 0 !important;
+  border:0 !important;
+  box-shadow:none !important;
+ }
+ body.playing.scenic-play .board-shell{
+  background:none !important;
+ }
+ body.playing .board-shell>.table-status{
+  height:28px !important;
+  max-height:28px !important;
+  line-height:28px !important;
+  color:#fff !important;
+  font:900 15px/28px var(--font-ui) !important;
+  text-shadow:0 1px 3px #2e1606,0 0 4px #2e1606 !important;
+ }
+ #app .rescue-open{
+  height:28px !important;
+  min-height:28px !important;
+  padding:0 14px !important;
+  border:2px solid #fff !important;
+  border-radius:14px !important;
+  background:#e8364a !important;
+  color:#fff !important;
+  font:900 14px/1 var(--font-ui) !important;
+  box-shadow:0 3px 0 #a01630 !important;
+ }
+ body.playing .board-shell>.hand-row{
+  gap:20px !important;
+  padding-left:150px !important;
+  align-self:end !important;
+  margin:0 0 6px !important;
+ }
+ body.playing .hand-row .card{
+  --cw:98px;
+  width:98px !important;
+  height:137px !important;
+ }
+ body.playing .hand-row .pile{
+  position:relative !important;
+  width:112px !important;
+  min-width:112px !important;
+  flex:none !important;
+ }
+ body.playing .hand-row .pile>small{
+  min-height:0 !important;
+  height:0 !important;
+  padding:0 !important;
+  overflow:hidden !important;
+ }
+ body.playing .hand-row .stock-count{
+  top:auto !important;
+  bottom:6px !important;
+  right:-2px !important;
+  min-width:38px !important;
+  height:38px !important;
+  border:3px solid #fff !important;
+  border-radius:50% !important;
+  display:grid !important;
+  place-items:center !important;
+  background:linear-gradient(#ff8b7a,#e8364a) !important;
+  color:#fff !important;
+  font:900 18px/1 var(--font-ui) !important;
+  box-shadow:0 3px 6px #2a150859 !important;
+ }
+ body.playing .run-stat{
+  min-width:104px !important;
+  padding:9px 12px !important;
+  border:3px solid #ffffffd9 !important;
+  border-radius:18px !important;
+  background:linear-gradient(#5b3318f2,#3f2110f2) !important;
+  box-shadow:0 6px 14px #2a150840 !important;
+  color:#fff !important;
+ }
+ body.playing .run-stat small{
+  display:block !important;
+  color:#ffe2a8 !important;
+  font:900 12px/1 var(--font-ui) !important;
+ }
+ body.playing .run-stat strong{
+  color:#fff !important;
+  font:800 27px/1.15 var(--font-display) !important;
+ }
+ body.playing .streak-ladder{
+  min-width:176px !important;
+  display:grid !important;
+  grid-template-columns:auto 1fr !important;
+  align-items:center !important;
+  gap:3px 8px !important;
+ }
+ .streak-ladder strong{
+  text-align:right !important;
+ }
+ .streak-ladder .streak-pips{
+  grid-column:1/-1 !important;
+  display:grid !important;
+  grid-template-columns:repeat(5,1fr) !important;
+  gap:4px !important;
+  margin:2px 0 !important;
+ }
+ .streak-ladder .streak-pips i{
+  width:auto !important;
+  height:15px !important;
+  border:2px solid #fff6 !important;
+  border-radius:6px !important;
+  background:#2c1608 !important;
+ }
+ .streak-ladder .streak-pips i.filled{
+  border-color:#fff3b0 !important;
+  background:linear-gradient(#ffe57a,#ff9d1c) !important;
+  box-shadow:0 0 10px #ffc83d !important;
+ }
+ .streak-ladder em{
+  grid-column:1/-1 !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:5px !important;
+  color:#ffe27a !important;
+  font:900 14px/1 var(--font-ui) !important;
+ }
+ .streak-ladder em .game-icon{
+  width:24px !important;
+  height:24px !important;
+ }
+ body.playing #app .board-shell>.tools,body.playing #app .board-shell>.tools:has(.helper-slot:nth-child(9)){
+  width:112px !important;
+  grid-template-columns:1fr !important;
+  align-content:end !important;
+  justify-items:center !important;
+  gap:14px 8px !important;
+  padding:12px 6px 10px !important;
+  border:0 !important;
+  max-height:none !important;
+  overflow:visible !important;
+ }
+ body.playing #app .board-shell>.tools:has(.helper-slot:nth-child(6)){
+  width:204px !important;
+  grid-template-columns:1fr 1fr !important;
+ }
+ body.playing #app .board-shell>.tools:has(.helper-slot:nth-child(11)){
+  width:292px !important;
+  grid-template-columns:repeat(3,1fr) !important;
+ }
+ body.playing.coaching #app .board-shell>.tools{
+  height:auto !important;
+  overflow:visible !important;
+ }
+ body.playing #app .tools .helper-slot{
+  position:relative !important;
+  width:88px !important;
+ }
+ body.playing #app .tools .helper-slot>.tool{
+  position:relative !important;
+  width:78px !important;
+  min-width:0 !important;
+  height:78px !important;
+  min-height:78px !important;
+  margin:0 auto !important;
+  padding:0 !important;
+  border:3px solid #fff !important;
+  border-radius:50% !important;
+  background:radial-gradient(circle at 35% 22%,#ffe9a8,#ffae2b 70%) !important;
+  box-shadow:0 5px 0 #b9680c,0 9px 14px #2a15084d,inset 0 3px #fff9 !important;
+ }
+ body.playing #app .tools .helper-slot:nth-child(3n+2)>.tool{
+  background:radial-gradient(circle at 35% 22%,#bdeeff,#2f9df0 70%) !important;
+  box-shadow:0 5px 0 #1767b3,0 9px 14px #2a15084d,inset 0 3px #fff9 !important;
+ }
+ body.playing #app .tools .helper-slot:nth-child(3n)>.tool{
+  background:radial-gradient(circle at 35% 22%,#ffcfe6,#ee4f9b 70%) !important;
+  box-shadow:0 5px 0 #a3235f,0 9px 14px #2a15084d,inset 0 3px #fff9 !important;
+ }
+ body.playing #app .tools .tool>.game-icon{
+  width:48px !important;
+  height:48px !important;
+  margin:-6px 0 0 !important;
+  filter:drop-shadow(0 2px 1px #2a150859) !important;
+ }
+ body.playing #app .tools .tool-name{
+  position:absolute !important;
+  left:50% !important;
+  bottom:-9px !important;
+  translate:-50% 0 !important;
+  padding:3px 8px !important;
+  border-radius:9px !important;
+  background:#4a2812 !important;
+  color:#fff !important;
+  font:900 11px/1.1 var(--font-ui) !important;
+  text-shadow:none !important;
+  white-space:nowrap !important;
+ }
+ body.playing #app .tools .count{
+  top:-5px !important;
+  right:-5px !important;
+  min-width:26px !important;
+  height:26px !important;
+  border:2px solid #fff !important;
+  border-radius:13px !important;
+  display:grid !important;
+  place-items:center !important;
+  background:#46a80f !important;
+  color:#fff !important;
+  font:900 14px/1 var(--font-ui) !important;
+ }
+ body.playing #app .tools .helper-info{
+  left:-2px !important;
+  top:-4px !important;
+ }
+ body.playing #app .tools .new-feature-badge{
+  display:none !important;
+ }
+ body.playing .bird-guide.in-play{
+  left:auto !important;
+  right:16px !important;
+  top:78px !important;
+  width:270px !important;
+  border:3px solid #fff !important;
+  border-radius:22px !important;
+  background:linear-gradient(#fffdf6,#ffefcf) !important;
+  box-shadow:0 8px 22px #2a150859 !important;
+  color:var(--ink-deep) !important;
+ }
+ /* Undo and Hint are used all the time; the rest are small round shortcuts. */
+ body.playing #app .board-shell>.play-actions{
+  position:absolute !important;
+  left:4px !important;
+  bottom:6px !important;
+  grid-area:auto !important;
+  width:236px !important;
+  display:grid !important;
+  grid-template-columns:repeat(5,1fr) !important;
+  gap:9px 6px !important;
+  padding:0 !important;
+  border:0 !important;
+  background:none !important;
+  box-shadow:none !important;
+ }
+ body.playing #app .play-actions button{
+  min-width:0 !important;
+  width:100% !important;
+  height:42px !important;
+  min-height:42px !important;
+  padding:0 !important;
+  border-radius:14px !important;
+ }
+ body.playing #app .play-actions button>.game-icon{
+  width:29px !important;
+  height:29px !important;
+  margin:0 !important;
+ }
+ body.playing #app .play-actions button>.pip-sprite{
+  --pip-size:31px;
+  width:31px !important;
+  height:31px !important;
+ }
+ body.playing #app .play-actions button>span:not(.game-icon,.pip-sprite){
+  position:absolute !important;
+  width:1px !important;
+  height:1px !important;
+  overflow:hidden !important;
+  clip-path:inset(50%) !important;
+ }
+ body.playing #app .play-actions :is([data-action=undo],[data-action=hint]){
+  grid-column:1/-1 !important;
+  height:50px !important;
+  min-height:50px !important;
+  border-radius:17px !important;
+  font-size:16px !important;
+ }
+ body.playing #app .play-actions :is([data-action=undo],[data-action=hint])>span:not(.game-icon){
+  position:static !important;
+  width:auto !important;
+  height:auto !important;
+  clip-path:none !important;
+  overflow:visible !important;
+ }
+ body.playing #app .play-actions [data-action=hint]:not(:disabled){
+  background:linear-gradient(#5cc6ff,#1d86dd) !important;
+  box-shadow:0 4px 0 #125a99,0 7px 10px #2a150840,inset 0 2px #fff8 !important;
+ }
+ body.playing #app .play-actions :is([data-action=undo],[data-action=hint])>.game-icon{
+  width:30px !important;
+  height:30px !important;
+ }
+ /* Cards */
+ .card{
+  border-radius:calc(var(--cw,76px)*.12) !important;
+ }
+ .card[data-suit="0"]{
+  --suit-color:#2747a8;
+ }
+ .card[data-suit="1"]{
+  --suit-color:#e0203f;
+ }
+ .card[data-suit="2"]{
+  --suit-color:#ee6a10;
+ }
+ .card[data-suit="3"]{
+  --suit-color:#26323d;
+ }
+ .card:not(.back){
+  border:0 !important;
+  background:linear-gradient(160deg,#fff 55%,#fbf0d6) !important;
+  box-shadow:0 0 0 1px #b58a55,0 4px 0 #a97c46,0 8px 12px #2a150847 !important;
+  overflow:visible !important;
+ }
+ .card:not(.back) .rank{
+  position:absolute !important;
+  left:7% !important;
+  top:4% !important;
+  width:auto !important;
+  height:auto !important;
+  margin:0 !important;
+  padding:0 !important;
+  display:block !important;
+  color:var(--suit-color) !important;
+  font:800 calc(var(--cw,76px)*.46)/.95 var(--font-display) !important;
+  letter-spacing:-.05em !important;
+  text-shadow:none !important;
+ }
+ .card:not(.back) .rank small{
+  color:var(--suit-color) !important;
+  position:absolute !important;
+  left:auto !important;
+  right:auto !important;
+  display:block !important;
+  width:calc(var(--cw,76px)*.23) !important;
+  height:calc(var(--cw,76px)*.23) !important;
+  margin:calc(var(--cw,76px)*.02) 0 0 5% !important;
+ }
+ .card .rank small svg{
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+ }
+ .card:not(.back) .face-suit{
+  position:absolute !important;
+  inset:auto 5% 4% auto !important;
+  left:auto !important;
+  top:auto !important;
+  width:62% !important;
+  height:auto !important;
+  aspect-ratio:1 !important;
+  display:block !important;
+  color:var(--suit-color) !important;
+  opacity:1 !important;
+  font-size:0 !important;
+ }
+ .card:not(.back) .face-suit.portrait{
+  width:80% !important;
+  right:1% !important;
+  bottom:2% !important;
+ }
+ .card .face-suit svg{
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+ }
+ .card .face-rank{
+  display:none !important;
+ }
+ .card.gold-card:not(.back){
+  background:linear-gradient(160deg,#fffbe0,#ffd95c) !important;
+ }
+ .card .obstacle{
+  right:-4px !important;
+  top:-8px !important;
+  left:auto !important;
+  bottom:auto !important;
+  z-index:4 !important;
+  border:2px solid #fff !important;
+  border-radius:12px !important;
+  background:#4a2812 !important;
+  color:#fff !important;
+ }
+ body:not(.custom-backs) .card.back{
+  border:0 !important;
+  background:url('assets/wood/card-back.png') center/100% 100% no-repeat !important;
+  box-shadow:0 0 0 1px #b58a55,0 4px 0 #a97c46,0 8px 12px #2a150847 !important;
+ }
+ body:not(.custom-backs) .card.back::before,body:not(.custom-backs) .card.back::after{
+  display:none !important;
+ }
+ .card.hint-card:not(.back){
+  box-shadow:0 0 0 4px #ffc83d,0 0 22px 6px #ffe27a !important;
+ }
+ .streak-cheer{
+  position:fixed !important;
+  left:50% !important;
+  top:318px !important;
+  z-index:10500 !important;
+  display:grid !important;
+  justify-items:center !important;
+  pointer-events:none !important;
+ }
+ .streak-cheer strong{
+  color:#fff !important;
+  font:800 66px/1 var(--font-display) !important;
+  -webkit-text-stroke:10px #e8364a !important;
+  paint-order:stroke fill !important;
+ }
+ .streak-cheer span{
+  margin-top:4px !important;
+  padding:5px 16px !important;
+  border:2px solid #fff !important;
+  border-radius:16px !important;
+  background:linear-gradient(#ffe57a,#ffab1f) !important;
+  color:#4a2a00 !important;
+  font:900 18px/1 var(--font-ui) !important;
+ }
+ /* Dialogs: bright panel, violet title bar, gold line. */
+ #dialog::backdrop,#context-help::backdrop{
+  background:#2a1508b8 !important;
+ }
+ #dialog[data-frame=menu],#context-help.context-help{
+  border:5px solid #fff !important;
+  border-image:none !important;
+  border-radius:32px !important;
+  background:var(--panel) !important;
+  box-shadow:0 0 0 4px var(--gold-line),0 24px 70px #2a150899 !important;
+ }
+ #dialog[data-frame=menu] #modal{
+  padding:0 !important;
+  border-radius:26px !important;
+  background:linear-gradient(var(--panel),var(--panel-warm)) !important;
+  color:var(--ink-deep) !important;
+ }
+ #dialog[data-frame=menu] .menu-navigation{
+  min-height:62px !important;
+  padding:9px 14px !important;
+  border:0 !important;
+  background:url('assets/wood/planks.png') center/840px auto !important;
+  box-shadow:0 4px 0 #5a2f12 !important;
+  color:#fff !important;
+ }
+ #dialog[data-frame=menu] .menu-location{
+  color:#fff !important;
+  font-weight:900 !important;
+ }
+ #dialog[data-frame=menu] .panel-heading h2{
+  color:var(--violet-deep) !important;
+  text-shadow:none !important;
+  font-size:30px !important;
+ }
+ #dialog[data-frame=menu] .heading-art{
+  background:radial-gradient(#fff,#ffe08a) !important;
+  border-color:#ffc83d !important;
+ }
+ #dialog[data-frame=notice],#dialog:has(.level-preview){
+  width:500px !important;
+  max-width:500px !important;
+  max-height:none !important;
+  overflow:visible !important;
+ }
+ #dialog[data-frame=notice] #modal,#dialog:has(.level-preview) #modal{
+  padding:0 !important;
+  border:6px solid #fff !important;
+  border-radius:38px !important;
+  background:radial-gradient(circle at 50% 0,#fff,#fff7e4 45%,#ffe7b8) !important;
+  box-shadow:0 0 0 5px var(--gold-line),0 12px 0 5px #c98210,0 30px 60px #2a150880 !important;
+  color:var(--ink-deep) !important;
+ }
+ #dialog[data-frame=notice] .dialog-content,#dialog:has(.level-preview) .dialog-content{
+  padding:58px 34px 28px !important;
+ }
+ #dialog[data-frame=notice] .shell-close,#dialog:has(.level-preview) .shell-close{
+  top:-16px !important;
+  right:-16px !important;
+  width:48px !important;
+  height:48px !important;
+  min-width:48px !important;
+  min-height:48px !important;
+  padding:0 !important;
+ }
+ #dialog[data-frame=notice] .panel-heading,#dialog:has(.level-preview) .panel-heading{
+  position:absolute !important;
+  left:50% !important;
+  top:-34px !important;
+  translate:-50% 0 !important;
+  width:max-content !important;
+  min-width:270px !important;
+  max-width:430px !important;
+  min-height:66px !important;
+  margin:0 !important;
+  padding:10px 32px !important;
+  display:grid !important;
+  place-items:center !important;
+  border:4px solid #fff !important;
+  border-radius:24px !important;
+  background:linear-gradient(#ff7a94,#e8364a 60%,#d2213d) !important;
+  box-shadow:0 6px 0 #a01630,0 12px 18px #2a15084d !important;
+ }
+ #dialog[data-frame=notice] .panel-heading h2,#dialog:has(.level-preview) .panel-heading h2{
+  color:#fff !important;
+  font:800 30px/1.1 var(--font-display) !important;
+  text-shadow:0 2px 0 #a01630 !important;
+ }
+ #dialog[data-frame=notice] .heading-art{
+  display:none !important;
+ }
+ #dialog[data-frame=notice] .actions{
+  flex-direction:row !important;
+  flex-wrap:wrap !important;
+  justify-content:center !important;
+  gap:12px !important;
+  margin-top:16px !important;
+ }
+ #dialog[data-frame=notice] .actions>button{
+  min-height:46px !important;
+  font-size:15px !important;
+ }
+ :is(#dialog[data-frame=notice],#dialog:has(.level-preview)) .story-play,#dialog[data-frame=notice] .victory .actions>.story-play{
+  width:300px !important;
+  max-width:none !important;
+  min-height:66px !important;
+  font:800 28px/1 var(--font-display) !important;
+ }
+ #modal .level-preview{
+  gap:12px !important;
+  grid-template-columns:1fr !important;
+ }
+ #modal .level-preview>*{
+  grid-column:1 !important;
+ }
+ #modal .level-preview>.level-type{
+  grid-row:auto !important;
+  border-radius:14px !important;
+  font-size:15px !important;
+ }
+ #modal .level-preview>.level-type.level-normal{
+  display:none !important;
+ }
+ #modal .level-preview>.preview-stars{
+  grid-row:auto !important;
+  width:100% !important;
+  display:flex !important;
+  justify-content:center !important;
+  gap:18px !important;
+ }
+ #modal .level-preview .preview-stars>span{
+  display:grid !important;
+  justify-items:center !important;
+  gap:3px !important;
+  color:var(--ink-soft) !important;
+ }
+ #modal .level-preview .preview-stars .game-icon{
+  width:68px !important;
+  height:68px !important;
+ }
+ #modal .level-preview .preview-stars>span:nth-child(2) .game-icon{
+  width:82px !important;
+  height:82px !important;
+  margin-top:-14px !important;
+ }
+ #modal .preview-stars small{
+  text-shadow:none !important;
+  -webkit-text-stroke:0 !important;
+  font:900 14px/1 var(--font-ui) !important;
+ }
+ #modal .level-preview>.level-goal{
+  padding:0 !important;
+  color:var(--violet-deep) !important;
+  font:800 22px/1.2 var(--font-display) !important;
+ }
+ #modal .level-preview>.meta{
+  color:var(--ink-soft) !important;
+  font-size:14px !important;
+ }
+ #modal .preview-prize{
+  justify-self:center !important;
+  display:flex !important;
+  align-items:center !important;
+  gap:8px !important;
+  margin:0 !important;
+  padding:8px 24px !important;
+  border:3px solid #ffc83d !important;
+  border-radius:20px !important;
+  background:#fff !important;
+  color:var(--ink-deep) !important;
+  font:800 26px/1 var(--font-display) !important;
+ }
+ #modal .preview-prize small{
+  font:900 14px/1 var(--font-ui) !important;
+  color:var(--ink-soft) !important;
+ }
+ #modal .level-preview .preview-bag>div{
+  border:2px solid #fff !important;
+  background:radial-gradient(circle at 35% 25%,#c9b9ff,#6a4be0) !important;
+  box-shadow:0 3px 0 #5a2f12 !important;
+ }
+ #modal .level-preview .preview-bag small{
+  color:#fff !important;
+  font-weight:900 !important;
+ }
+ #modal .level-preview>.preview-lives{
+  color:var(--ink-deep) !important;
+  font-weight:900 !important;
+ }
+ #modal .level-preview>.preview-back{
+  min-height:38px !important;
+  font-size:14px !important;
+ }
+ /* Win and rescue */
+ #dialog[data-frame=notice] .victory{
+  position:static !important;
+  gap:12px !important;
+ }
+ #dialog[data-frame=notice] .victory .win-pip{
+  display:block !important;
+  position:absolute !important;
+  right:-74px !important;
+  top:36px !important;
+  z-index:3 !important;
+  height:140px !important;
+  pointer-events:none !important;
+ }
+ #dialog[data-frame=notice] .win-pip>.pip-sprite{
+  width:140px !important;
+  height:140px !important;
+ }
+ #dialog[data-frame=notice] .result-stars{
+  display:flex !important;
+  justify-content:center !important;
+  gap:6px !important;
+  margin:0 !important;
+ }
+ #dialog[data-frame=notice] .result-star{
+  width:104px !important;
+  height:104px !important;
+ }
+ #dialog[data-frame=notice] .result-star>.game-icon{
+  width:100px !important;
+  height:100px !important;
+ }
+ #dialog[data-frame=notice] .result-star:nth-child(2){
+  margin-top:-16px !important;
+ }
+ #dialog[data-frame=notice] .result-objective{
+  display:none !important;
+ }
+ #dialog[data-frame=notice] .result-stats>div{
+  border:3px solid #ffd976 !important;
+  border-radius:20px !important;
+  background:#fff !important;
+ }
+ #dialog[data-frame=notice] .result-stats small{
+  color:var(--ink-soft) !important;
+  font-size:14px !important;
+ }
+ #dialog[data-frame=notice] .result-stats strong{
+  color:var(--ink-deep) !important;
+  font-size:32px !important;
+ }
+ #dialog[data-frame=notice] .victory .next-goals{
+  padding:9px 11px !important;
+  border-color:#ffe7a8 !important;
+  box-shadow:none !important;
+  background:#fff7dd !important;
+ }
+ #dialog[data-frame=notice] .victory>.actions{
+  margin-top:4px !important;
+ }
+ .completion-stage{
+  background:radial-gradient(circle,#7d5ef0cc,#2a1508e0) !important;
+ }
+ .completion-stage strong{
+  color:#fff !important;
+  font:800 104px/1 var(--font-display) !important;
+  -webkit-text-stroke:14px #e8364a !important;
+  paint-order:stroke fill !important;
+  text-shadow:0 10px 0 #a01630 !important;
+ }
+ .rescue{
+  text-align:center !important;
+ }
+ .rescue-left{
+  margin:0 0 14px !important;
+  color:var(--ink-deep) !important;
+  font:900 18px/1.3 var(--font-ui) !important;
+ }
+ .rescue-left strong{
+  color:#d2213d !important;
+  font:800 34px/1 var(--font-display) !important;
+ }
+ .rescue-options{
+  display:grid !important;
+  grid-auto-flow:column !important;
+  grid-auto-columns:1fr !important;
+  gap:14px !important;
+ }
+ .rescue-option{
+  display:grid !important;
+  justify-items:center !important;
+  gap:6px !important;
+  padding:14px 8px !important;
+  border:3px solid #ffc83d !important;
+  border-radius:22px !important;
+  background:linear-gradient(#fff,#fff0c4) !important;
+  box-shadow:0 5px 0 #d9930f !important;
+  color:var(--ink-deep) !important;
+  text-shadow:none !important;
+ }
+ .rescue-option>.game-icon{
+  width:64px !important;
+  height:64px !important;
+ }
+ .rescue-option strong{
+  font:800 19px/1.1 var(--font-display) !important;
+ }
+ .rescue-option>span:last-child{
+  padding:7px 14px !important;
+  border-radius:13px !important;
+  background:linear-gradient(#a6ea3c,#46a80f) !important;
+  box-shadow:0 3px 0 var(--go-edge) !important;
+  color:#fff !important;
+  font:900 15px/1.1 var(--font-ui) !important;
+  text-shadow:0 1px 2px var(--go-ink),0 0 2px var(--go-ink) !important;
+ }
+ /* Home */
+ /* Shop */
+ #modal .shop article{
+  border:3px solid #ffd976 !important;
+  border-radius:22px !important;
+  background:#fff !important;
+  box-shadow:0 4px 0 #ecc065 !important;
+ }
+ #modal .shop article h3{
+  color:var(--violet-deep) !important;
+ }
+ #modal .event-hub .event-tile,#modal .album-category{
+  border:3px solid #ffd976 !important;
+  border-radius:22px !important;
+  background:#fff !important;
+  box-shadow:0 4px 0 #ecc065 !important;
+  color:var(--ink-deep) !important;
+  text-shadow:none !important;
+ }
+ #modal :is(.event-tile,.album-category) strong{
+  color:var(--violet-deep) !important;
+ }
+ #modal .event-tile .activity-status{
+  border:0 !important;
+  background:#f6e3b8 !important;
+  color:var(--ink-deep) !important;
+ }
+ #modal .album-category :is(small,span){
+  color:var(--ink-soft) !important;
+ }
+ /* Message bubble */
+ #toast{
+  border:3px solid #fff !important;
+  border-radius:20px !important;
+  background:#4a2812 !important;
+  color:#fff !important;
+  font-weight:900 !important;
+ }
+ /* Until the first screen is drawn, show only the scenery. */
+ body:not(.ready)>header{
+  visibility:hidden !important;
+ }
+ /* Phones held upright see the whole table, but it is small. Suggest turning. */
+ .hold-sideways body::before,.hold-sideways #title-screen::after{
+  pointer-events:none !important;
+  content:'Turn your phone sideways to play' !important;
+  position:fixed !important;
+  left:50% !important;
+  top:50% !important;
+  z-index:30000 !important;
+  translate:-50% -50% !important;
+  width:900px !important;
+  padding:70px 40px !important;
+  border:10px solid #fff !important;
+  border-radius:60px !important;
+  background:url('assets/wood/planks.png') center/840px auto !important;
+  box-shadow:0 0 0 1600px #2a1508cc !important;
+  color:#fff !important;
+  font:800 92px/1.15 var(--font-display) !important;
+  text-align:center !important;
+ }
+ .pile:has([data-action="draw"])::before,.pile:has([data-action="draw"])::after{
+  top:0 !important;
+  left:-7px !important;
+  width:98px !important;
+  height:137px !important;
+  border:0 !important;
+  border-radius:12px !important;
+  background:#c98a4a !important;
+  box-shadow:-5px 0 0 #8d5526,-10px 0 0 #c98a4a !important;
+ }
+ .bird-guide{
+  border:3px solid #ffc83d !important;
+  border-image:none !important;
+  border-radius:20px !important;
+  background:#fff !important;
+  box-shadow:0 4px 0 #ecc065 !important;
+ }
+ .bird-guide::before,.bird-guide::after{
+  display:none !important;
+ }
+ #dialog[data-frame=menu] .menu-navigation{
+  position:sticky !important;
+  top:0 !important;
+  left:0 !important;
+  width:100% !important;
+  max-width:none !important;
+  margin:0 !important;
+  box-sizing:border-box !important;
+ }
+ /* Carved wood. Painted plates are nine-sliced, so labels stay live text and corners keep shape. */
+ :root{--wood:url('assets/wood/plaque-wood.png');--leaf:url('assets/wood/plaque-green.png');--paper:url('assets/wood/plaque-parchment.png');--plum:url('assets/wood/plaque-plum.png')}
+ :is(#app,#dialog,#context-help,#title-screen,#privacy-notice,body>header) button:where(:not(.card,.gem,.story-node,.road-destination,.chapter-gate,.bird-help,.pip-home-chat,.brand,.memory-tile,.hidden-tile,.uncovered,.bingo-cell,.trail-space,.map-icon,.goal-row,.rescue-open,.rescue-option,.event-tile,.album-category,[data-action^="gem:"],[data-action^="hunt:"],[data-action^="bingo:"])){
+  border:0 solid transparent !important;
+  border-image:var(--wood) 78 fill / 15px stretch !important;
+  border-radius:12px !important;
+  background:none !important;
+  box-shadow:0 4px 7px #2a150859 !important;
+  color:#fff6df !important;
+  text-shadow:0 2px 2px #2e1606,0 0 3px #2e1606 !important;
+ }
+ :is(#app,#dialog,#context-help,#title-screen,#privacy-notice,body>header) button:is(.primary,.story-play,.help-done,.shop-buy,.picnic-claim,[data-action=spinWheel],[data-action=timedWheel],[data-action^=claim],[data-action^=collect]){
+  border-image-source:var(--leaf) !important;
+  background:none !important;
+  box-shadow:0 5px 8px #2a150859 !important;
+  color:#fffdf0 !important;
+  text-shadow:0 2px 1px #234c0a,0 0 4px #234c0a,0 0 2px #234c0a !important;
+ }
+ :is(#app,#dialog,#context-help) :is(.menu-navigation button,.activity-tabs button,.related-places button,.preview-back,[data-action=backMap],[data-action=menuBack],[data-action=export],[data-action=import]){
+  border-image-source:var(--paper) !important;
+  background:none !important;
+  box-shadow:0 3px 5px #2a150840 !important;
+  color:#5a3218 !important;
+  text-shadow:none !important;
+ }
+ :is(#app,#dialog,#context-help) :is(.activity-tabs,.menu-navigation) button[aria-current],.surface-choices button[aria-pressed=true]{
+  border-image-source:var(--leaf) !important;
+  background:none !important;
+  color:#fffdf0 !important;
+  text-shadow:0 1px 2px #234c0a,0 0 3px #234c0a !important;
+ }
+ :is(#app,#dialog,#context-help) button:disabled:where(:not(.card,.gem,.story-node,.memory-tile,.hidden-tile,.uncovered,.event-tile,.album-category,.rescue-option)){
+  border-image-source:var(--paper) !important;
+  background:none !important;
+  box-shadow:none !important;
+  color:#80674a !important;
+  text-shadow:none !important;
+ }
+ #dialog button.shell-close,#context-help .help-close{
+  border:0 !important;
+  border-image:none !important;
+  border-radius:50% !important;
+  background:url('assets/wood/medal-plum.png') center/100% 100% no-repeat !important;
+  box-shadow:0 4px 7px #2a150873 !important;
+  color:#fff3d0 !important;
+ }
+ #app .info-button,#dialog .info-button{
+  border:2px solid #d9a650 !important;
+  border-image:none !important;
+  border-radius:50% !important;
+  background:#fff3d5 !important;
+  box-shadow:0 1px 2px #2a150859 !important;
+  color:#6b3514 !important;
+  text-shadow:none !important;
+ }
+ /* Header: carved resource signs. */
+ body{
+  border-radius:14px !important;
+  box-shadow:0 0 0 4px #5a2f12,0 0 0 7px #d9a650,0 0 0 13px #8a4d20,0 0 0 15px #4a2812,0 24px 80px #1a0c04a6 !important;
+ }
+ body>header .brand{
+  color:#fff3d0 !important;
+  text-shadow:0 3px 0 #5a2f12,0 0 6px #2e1606,0 0 2px #2e1606 !important;
+ }
+ body>header nav .heart-counter,body>header nav .wallet{
+  border:0 !important;
+  border-image:var(--wood) 78 fill / 15px stretch !important;
+  background:none !important;
+  box-shadow:0 4px 7px #2a150866 !important;
+ }
+ body>header nav>button:not(.wallet,.heart-counter){
+  width:50px !important;
+  min-width:50px !important;
+  height:50px !important;
+  min-height:50px !important;
+  border-image:none !important;
+  border-radius:50% !important;
+  background:url('assets/wood/medal-parchment.png') center/100% 100% no-repeat !important;
+ }
+ body>header nav .wallet>small{
+  background:url('assets/wood/medal-green.png') center/100% 100% no-repeat !important;
+  box-shadow:none !important;
+  width:34px !important;
+  height:34px !important;
+  top:5px !important;
+ }
+ body>header nav .wallet{
+  margin-left:12px !important;
+ }
+ /* Map */
+ #app .map-viewport>.chapter-ribbon{
+  border:0 !important;
+  border-image:var(--wood) 84 fill / 24px stretch !important;
+  border-radius:16px !important;
+  background:none !important;
+  box-shadow:0 8px 14px #2a150859 !important;
+  padding:13px 28px 16px !important;
+ }
+ #app .chapter-ribbon h1{
+  color:#fff3d0 !important;
+  text-shadow:0 2px 3px #2e1606 !important;
+ }
+ #app .chapter-progress{
+  border-color:#d9a650 !important;
+  background:#3a1d0b !important;
+ }
+ #app .map-dock .map-icon>.game-icon,#app .map-dock .map-icon:nth-child(3n)>.game-icon,#app .map-dock .map-icon:nth-child(3n+2)>.game-icon{
+  width:72px !important;
+  height:72px !important;
+  padding:15px !important;
+  border:0 !important;
+  background:url('assets/wood/medal-parchment.png') center/100% 100% no-repeat !important;
+  box-shadow:none !important;
+  filter:drop-shadow(0 4px 4px #2a150880) !important;
+ }
+ #app .map-dock .map-icon.locked-feature>.game-icon{
+  background:url('assets/wood/medal-wood.png') center/100% 100% no-repeat !important;
+  box-shadow:none !important;
+ }
+ #app .map-viewport .map-dock .map-icon small{
+  border:1px solid #d9a650 !important;
+  background:#4a2812 !important;
+  color:#fff3d0 !important;
+ }
+ #app .map-dock .feature-lock{
+  border-color:#d9a650 !important;
+  background:#6b3514 !important;
+  color:#fff3d0 !important;
+ }
+ #app .map-controls .story-play{
+  border:0 !important;
+  border-image:var(--leaf) 84 fill / 26px stretch !important;
+  min-height:90px !important;
+  padding:8px 34px !important;
+ }
+ #app .map-controls .story-play small{
+  color:#fffdf0 !important;
+  text-shadow:0 1px 1px #234c0a,0 0 4px #234c0a,0 0 2px #234c0a !important;
+ }
+ #app .map-controls :is(.map-travel,.map-locate){
+  width:74px !important;
+  min-width:74px !important;
+  height:74px !important;
+  min-height:74px !important;
+  border:0 !important;
+  border-image:none !important;
+  border-radius:50% !important;
+  background:url('assets/wood/medal-parchment.png') center/100% 100% no-repeat !important;
+ }
+ #app .map-viewport>.next-goals{
+  border:0 !important;
+  border-image:url('assets/wood/panel.png') 112 fill / 32px stretch !important;
+  background:none !important;
+  padding:26px 24px 24px !important;
+  width:286px !important;
+ }
+ .next-goals>h2{
+  color:#6b3514 !important;
+ }
+ .next-goals .goal-row{
+  border-color:#dcb877 !important;
+  background:#fffaf0 !important;
+ }
+ .next-goals .goal-row.is-ready{
+  border-color:#d9a650 !important;
+  background:linear-gradient(#fff3c9,#f7d98c) !important;
+  box-shadow:0 3px 0 #b5762a !important;
+ }
+ .next-goals .is-ready em{
+  border-image:var(--leaf) 78 fill / 12px stretch !important;
+  background:none !important;
+  box-shadow:none !important;
+  padding:9px !important;
+  text-shadow:0 1px 1px #234c0a,0 0 3px #234c0a !important;
+ }
+ /* Table */
+ body.playing #app>.subhead>div:first-child,body.playing .star-meter{
+  border:0 !important;
+  border-image:var(--wood) 78 fill / 17px stretch !important;
+  background:none !important;
+  box-shadow:0 5px 9px #2a150859 !important;
+ }
+ body.playing .star-meter{
+  padding:7px 22px 9px !important;
+  height:62px !important;
+ }
+ body.playing .star-meter>small{
+  top:14px !important;
+ }
+ body.playing .subhead .level-heading{
+  text-shadow:0 2px 3px #2e1606 !important;
+ }
+ body.playing .run-stat{
+  border:0 !important;
+  border-image:var(--wood) 78 fill / 18px stretch !important;
+  background:none !important;
+  box-shadow:0 6px 10px #2a150859 !important;
+  padding:13px 18px !important;
+ }
+ .streak-ladder .streak-pips i{
+  border-color:#d9a65099 !important;
+ }
+ body.playing #app .play-actions button:not([data-action=undo],[data-action=hint]){
+  height:46px !important;
+  min-height:46px !important;
+  border-image:none !important;
+  border-radius:50% !important;
+  background:url('assets/wood/medal-parchment.png') center/46px 46px no-repeat !important;
+  box-shadow:none !important;
+ }
+ body.playing #app .play-actions button:not([data-action=undo],[data-action=hint])>.game-icon{
+  width:25px !important;
+  height:25px !important;
+ }
+ body.playing #app .play-actions [data-action=hint]:not(:disabled){
+  border-image-source:var(--plum) !important;
+  background:none !important;
+  box-shadow:0 4px 7px #2a150859 !important;
+ }
+ body.playing #app .tools .helper-slot>.tool,body.playing #app .tools .helper-slot:nth-child(3n)>.tool,body.playing #app .tools .helper-slot:nth-child(3n+2)>.tool{
+  border:0 !important;
+  border-image:none !important;
+  border-radius:50% !important;
+  background:url('assets/wood/medal-parchment.png') center/100% 100% no-repeat !important;
+  box-shadow:none !important;
+  filter:drop-shadow(0 4px 4px #2a150880) !important;
+  width:82px !important;
+  height:82px !important;
+ }
+ body.playing #app .tools .tool-name{
+  border:1px solid #d9a650 !important;
+  background:#4a2812 !important;
+  color:#fff3d0 !important;
+ }
+ body.playing #app .tools .count{
+  border-color:#fff3d0 !important;
+  background:#4f8a1c !important;
+ }
+ .bird-guide,body.playing .bird-guide.in-play{
+  border:0 !important;
+  border-image:url('assets/wood/panel.png') 112 fill / 24px stretch !important;
+  background:none !important;
+  box-shadow:0 6px 14px #2a150859 !important;
+  padding:18px !important;
+ }
+ /* Cards */
+ .card:not(.back){
+  background:linear-gradient(160deg,#fffdf6 50%,#f8ebcd) !important;
+  box-shadow:0 0 0 2px #c9975a,0 4px 0 1px #8a5426,0 8px 12px #2a150859 !important;
+ }
+ .card.gold-card:not(.back){
+  background:linear-gradient(160deg,#fff7cf,#f6cf62) !important;
+ }
+ body:not(.custom-backs) .card.back{
+  box-shadow:0 3px 0 #5a2f12,0 7px 11px #2a150859 !important;
+ }
+ .court{
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  background:url('assets/wood/courts.png') 0 0/300% 100% no-repeat !important;
+ }
+ .court-12{
+  background-position:50% 0 !important;
+ }
+ .court-13{
+  background-position:100% 0 !important;
+ }
+ .card:not(.back) .face-suit.portrait{
+  width:82% !important;
+  right:2% !important;
+  bottom:0 !important;
+ }
+ /* Popups: the original notice board, now stretching to any height. */
+ #dialog[data-frame=notice] #modal,#dialog:has(.level-preview) #modal{
+  border:0 !important;
+  border-radius:0 !important;
+  background:none !important;
+  box-shadow:none !important;
+  border-image:url('assets/wood/board.png') 160 134 130 134 fill / 116px 96px 94px 96px stretch !important;
+ }
+ #dialog[data-frame=notice],#dialog:has(.level-preview){
+  width:580px !important;
+  max-width:580px !important;
+ }
+ #dialog[data-frame=notice] .dialog-content,#dialog:has(.level-preview) .dialog-content{
+  padding:112px 86px 74px !important;
+ }
+ #dialog[data-frame=notice] .panel-heading,#dialog:has(.level-preview) .panel-heading{
+  top:34px !important;
+  border:0 !important;
+  border-image:var(--plum) 84 fill / 22px stretch !important;
+  background:none !important;
+  box-shadow:0 6px 10px #2a150866 !important;
+  border-radius:14px !important;
+  min-width:250px !important;
+  max-width:400px !important;
+ }
+ #dialog[data-frame=notice] .panel-heading h2,#dialog:has(.level-preview) .panel-heading h2{
+  color:#fff3d0 !important;
+  text-shadow:0 2px 3px #2e0f1c !important;
+ }
+ #dialog[data-frame=notice] .shell-close,#dialog:has(.level-preview) .shell-close{
+  top:46px !important;
+  right:22px !important;
+  width:52px !important;
+  height:52px !important;
+  min-width:52px !important;
+  min-height:52px !important;
+ }
+ :is(#dialog[data-frame=notice],#dialog:has(.level-preview)) .story-play,#dialog[data-frame=notice] .victory .actions>.story-play{
+  border-width:0 !important;
+  border-image-width:20px !important;
+ }
+ #modal .preview-prize{
+  border-color:#d9a650 !important;
+  background:#fffaf0 !important;
+ }
+ #modal .level-preview{
+  gap:9px !important;
+ }
+ #modal .level-preview .preview-bag>div{
+  width:66px !important;
+  height:66px !important;
+  border:0 !important;
+  background:url('assets/wood/medal-parchment.png') center/100% 100% no-repeat !important;
+  box-shadow:none !important;
+ }
+ #modal .level-preview .preview-bag small{
+  color:#5a3218 !important;
+  text-shadow:0 0 3px #fff,0 0 3px #fff !important;
+ }
+ #dialog[data-frame=notice] .result-stats>div,.rescue-option{
+  border-color:#d9a650 !important;
+  background:#fffaf0 !important;
+ }
+ .rescue-option{
+  box-shadow:0 4px 0 #a96d2c !important;
+ }
+ .rescue-option>span:last-child{
+  border-image:var(--leaf) 78 fill / 12px stretch !important;
+  background:none !important;
+  box-shadow:none !important;
+  padding:9px 18px !important;
+  text-shadow:0 1px 1px #234c0a,0 0 3px #234c0a !important;
+ }
+ #dialog[data-frame=notice] .victory .next-goals{
+  border:0 !important;
+  padding:0 !important;
+  background:none !important;
+ }
+ #dialog[data-frame=notice] .victory .win-pip{
+  right:-60px !important;
+  top:130px !important;
+ }
+ .completion-stage{
+  background:radial-gradient(circle,#8a4d20cc,#2a1508e6) !important;
+ }
+ .completion-stage strong{
+  color:#fff3d0 !important;
+  -webkit-text-stroke-color:#8b2f4c !important;
+  text-shadow:0 10px 0 #4f1a2b !important;
+ }
+ .streak-cheer strong{
+  color:#fff8e0 !important;
+  -webkit-text-stroke-color:#8b2f4c !important;
+ }
+ /* Larger menus and home boards */
+ #dialog[data-frame=menu],#context-help.context-help{
+  border:0 !important;
+  border-radius:18px !important;
+  border-image:url('assets/wood/panel.png') 112 fill / 46px stretch !important;
+  background:none !important;
+  box-shadow:0 24px 70px #1a0c04b3 !important;
+  padding:22px !important;
+ }
+ #dialog[data-frame=menu] #modal{
+  border-radius:8px !important;
+  background:none !important;
+ }
+ #dialog[data-frame=menu] .menu-navigation{
+  border-radius:10px !important;
+  box-shadow:0 0 0 2px #d9a650,0 5px 8px #2a150840 !important;
+  margin:2px 0 6px !important;
+ }
+ #modal .shop article,#modal .event-hub .event-tile,#modal .album-category{
+  border-color:#dcb877 !important;
+  background:#fffaf0 !important;
+  box-shadow:0 4px 0 #c08c4c !important;
+ }
+ #toast{
+  border-color:#d9a650 !important;
+  background:#4a2812 !important;
+  color:#fff3d0 !important;
+ }
+ /* Title screen */
+ #title-screen{
+  position:fixed !important;
+  inset:0 !important;
+  width:var(--game-width) !important;
+  height:var(--game-height) !important;
+  max-width:none !important;
+  max-height:none !important;
+  margin:auto !important;
+  padding:0 !important;
+  border:0 !important;
+  overflow:hidden !important;
+  border-radius:14px !important;
+  background:url('assets/story-meadow.png') center/cover !important;
+  color:#fff3d0 !important;
+  text-align:center !important;
+ }
+ #title-screen::backdrop{
+  background:#1a0c0499 !important;
+ }
+ .title-sign{
+  position:absolute !important;
+  left:50% !important;
+  top:26px !important;
+  width:760px !important;
+  height:334px !important;
+  margin:0 0 0 -380px !important;
+  padding:112px 60px 0 !important;
+  box-sizing:border-box !important;
+  background:url('assets/wood/title-sign.png') center/100% 100% no-repeat !important;
+ }
+ .title-sign span{
+  display:block !important;
+  color:#ffe9a6 !important;
+  font:800 88px/1 var(--font-display) !important;
+  letter-spacing:-.01em !important;
+  text-shadow:0 2px 0 #d9a650,0 5px 0 #6b3514,0 9px 12px #1a0c04 !important;
+ }
+ .title-sign small{
+  display:block !important;
+  margin-top:14px !important;
+  color:#fff3d0 !important;
+  font:900 21px/1 var(--font-ui) !important;
+  text-shadow:0 2px 3px #2e1606 !important;
+ }
+ .title-cards{
+  position:absolute !important;
+  left:50% !important;
+  top:352px !important;
+  width:0 !important;
+  height:0 !important;
+ }
+ .title-card{
+  position:absolute !important;
+  left:calc(-66px + var(--i)*118px) !important;
+  top:calc(var(--i)*var(--i)*9px) !important;
+  width:132px !important;
+  height:184px !important;
+  rotate:calc(var(--i)*8deg) !important;
+ }
+ .title-pip{
+  position:absolute !important;
+  right:120px !important;
+  top:392px !important;
+ }
+ #title-screen .title-play{
+  position:absolute !important;
+  left:50% !important;
+  top:532px !important;
+  width:360px !important;
+  height:104px !important;
+  margin-left:-180px !important;
+  display:grid !important;
+  place-content:center !important;
+  justify-items:center !important;
+  border-image-width:28px !important;
+ }
+ .title-play span{
+  font:800 46px/1 var(--font-display) !important;
+ }
+ .title-play small{
+  color:#fffdf0 !important;
+  text-shadow:0 1px 1px #234c0a,0 0 3px #234c0a !important;
+  margin-top:5px !important;
+  font:900 16px/1 var(--font-ui) !important;
+ }
+ .title-foot{
+  position:absolute !important;
+  left:50% !important;
+  bottom:10px !important;
+  width:max-content !important;
+  max-width:1180px !important;
+  translate:-50% 0 !important;
+  display:flex !important;
+  align-items:center !important;
+  gap:12px !important;
+  padding:9px 12px 9px 22px !important;
+  border-radius:26px !important;
+  background:#3a1c0bd9 !important;
+  box-shadow:inset 0 0 0 2px #c98d45 !important;
+ }
+ .title-note{
+  margin:0 !important;
+  color:#fff3d0 !important;
+  font:800 16px/1.3 var(--font-ui) !important;
+ }
+ .title-note:empty{
+  display:none !important;
+ }
+ .title-foot:has(.title-note:empty){
+  padding-left:12px !important;
+ }
+ #title-screen .title-foot button{
+  min-height:38px !important;
+  padding:4px 16px !important;
+  border:0 !important;
+  border-radius:19px !important;
+  background:#fff3d0 !important;
+  color:#4a2812 !important;
+  box-shadow:none !important;
+  font:900 16px/1.2 var(--font-ui) !important;
+  white-space:nowrap !important;
+  text-shadow:none !important;
+ }
+ /* Home: the title scene again, now with prizes and places to go. */
+ body.at-home #app{
+  position:absolute !important;
+  inset:0 !important;
+  width:auto !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-width:none !important;
+  margin:0 !important;
+  padding:0 !important;
+  overflow:hidden !important;
+  border-radius:14px !important;
+ }
+ body.at-home>header .brand{
+  visibility:hidden !important;
+ }
+ .home-scene{
+  position:absolute !important;
+  inset:0 !important;
+  background:url('assets/story-meadow.png') center/cover !important;
+  color:#fff3d0 !important;
+  text-align:center !important;
+ }
+ .home-scene .title-sign{
+  top:44px !important;
+  width:600px !important;
+  height:264px !important;
+  margin-left:-300px !important;
+  padding:90px 40px 0 !important;
+ }
+ .home-scene .title-sign span{
+  font-size:68px !important;
+ }
+ .home-scene .title-sign small{
+  margin-top:10px !important;
+  font-size:18px !important;
+ }
+ .home-scene .title-cards{
+  top:318px !important;
+ }
+ .home-scene .title-play{
+  position:absolute !important;
+  left:50% !important;
+  top:486px !important;
+  width:340px !important;
+  height:100px !important;
+  margin-left:-170px !important;
+  display:grid !important;
+  place-content:center !important;
+  justify-items:center !important;
+  border-image-width:28px !important;
+ }
+ .home-scene pip-home{
+  position:absolute !important;
+  left:34px !important;
+  top:206px !important;
+  width:262px !important;
+  margin:0 !important;
+ }
+ .home-scene .pip-home-chat{
+  flex-direction:column-reverse !important;
+  gap:16px !important;
+ }
+ .home-scene .pip-home-bird,.home-scene .pip-home-bird>.pip-sprite{
+  width:190px !important;
+  height:190px !important;
+ }
+ .home-scene .pip-home-bubble{
+  flex:none !important;
+  width:100% !important;
+  box-sizing:border-box !important;
+  min-height:84px !important;
+  padding:12px 18px !important;
+  border:2px solid #d9a650 !important;
+  background:#fff8e6 !important;
+  box-shadow:0 5px 10px #2a150859 !important;
+  text-align:center !important;
+ }
+ .home-scene .pip-home-bubble::before{
+  left:50% !important;
+  top:auto !important;
+  bottom:-10px !important;
+  margin-left:-8px !important;
+  rotate:-45deg !important;
+  background:#fff8e6 !important;
+  border-color:#d9a650 !important;
+ }
+ .home-scene .pip-home-bubble small{
+  display:none !important;
+ }
+ .home-scene .pip-home-thought{
+  color:#4a2812 !important;
+  font:800 17px/1.35 var(--font-ui) !important;
+ }
+ .home-scene>.next-goals{
+  position:absolute !important;
+  right:26px !important;
+  top:104px !important;
+  width:290px !important;
+  border:0 !important;
+  border-image:url('assets/wood/panel.png') 112 fill / 32px stretch !important;
+  background:none !important;
+  padding:26px 24px 24px !important;
+ }
+ .home-links{
+  position:absolute !important;
+  left:50% !important;
+  bottom:14px !important;
+  width:max-content !important;
+  translate:-50% 0 !important;
+  display:flex !important;
+  gap:34px !important;
+ }
+ .home-links .map-icon{
+  display:grid !important;
+  height:auto !important;
+  align-content:start !important;
+  justify-items:center !important;
+  width:104px !important;
+  min-height:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  background:none !important;
+  box-shadow:none !important;
+ }
+ .home-links .map-icon>.game-icon{
+  width:76px !important;
+  height:76px !important;
+  padding:16px !important;
+  box-sizing:border-box !important;
+  background:url('assets/wood/medal-parchment.png') center/100% 100% no-repeat !important;
+  filter:drop-shadow(0 4px 4px #2a150880) !important;
+ }
+ .home-links .map-icon>span:last-child{
+  margin-top:-6px !important;
+  padding:4px 12px !important;
+  border-radius:12px !important;
+  background:#4a2812 !important;
+  box-shadow:inset 0 0 0 1px #d9a650 !important;
+  color:#fff3d0 !important;
+  font:900 15px/1.1 var(--font-ui) !important;
+  white-space:nowrap !important;
+ }
+ .home-links .map-icon:is(:hover,:focus-visible)>.game-icon{
+  filter:brightness(1.12) drop-shadow(0 6px 6px #2a150880) !important;
+ }
+ #app .home-privacy{
+  position:absolute !important;
+  right:20px !important;
+  bottom:18px !important;
+  min-height:38px !important;
+  padding:4px 16px !important;
+  border:0 !important;
+  border-image:none !important;
+  border-radius:19px !important;
+  background:#3a1c0bd9 !important;
+  box-shadow:inset 0 0 0 2px #c98d45 !important;
+  color:#fff3d0 !important;
+  font:900 15px/1.2 var(--font-ui) !important;
+ }
+ /* Privacy notice */
+ #privacy-notice{
+  position:fixed !important;
+  inset:0 !important;
+  width:860px !important;
+  height:650px !important;
+  max-width:none !important;
+  max-height:none !important;
+  margin:auto !important;
+  padding:44px 52px 34px !important;
+  box-sizing:border-box !important;
+  border:0 !important;
+  background:url('assets/wood/panel.png') center/100% 100% no-repeat !important;
+  color:#4a2812 !important;
+  font:700 17px/1.45 var(--font-ui) !important;
+  text-align:left !important;
+ }
+ #privacy-notice[open]{
+  display:flex !important;
+  flex-direction:column !important;
+  gap:12px !important;
+ }
+ #privacy-notice::backdrop{
+  background:#1a0c0499 !important;
+ }
+ #privacy-notice h2{
+  margin:0 !important;
+  color:#5f2f12 !important;
+  font:800 34px/1.1 var(--font-display) !important;
+  text-align:center !important;
+ }
+ #privacy-notice h3{
+  margin:14px 0 3px !important;
+  color:#5f2f12 !important;
+  font:800 21px/1.2 var(--font-display) !important;
+ }
+ #privacy-notice p{
+  margin:0 0 6px !important;
+  color:#4a2812 !important;
+  font-size:17px !important;
+ }
+ #privacy-notice a{
+  color:#2f5f10 !important;
+  text-decoration:underline !important;
+ }
+ .privacy-text{
+  flex:1 !important;
+  min-height:0 !important;
+  overflow:auto !important;
+  padding:0 14px 0 4px !important;
+ }
+ #privacy-notice .privacy-lead{
+  font-weight:900 !important;
+ }
+ #privacy-notice .privacy-close{
+  align-self:center !important;
+  min-width:200px !important;
+  min-height:52px !important;
+  font:800 21px/1 var(--font-display) !important;
+ }
+}
+/* Motion stays outside the layer so that reduced motion can switch it off. */
+@keyframes streak-cheer{0%{transform:translateX(-50%) scale(.3);opacity:0}25%{transform:translateX(-50%) scale(1.15);opacity:1}40%,70%{transform:translateX(-50%) scale(1);opacity:1}100%{transform:translateX(-50%) translateY(-50px) scale(1);opacity:0}}
+@keyframes play-glow{50%{filter:brightness(1.12) drop-shadow(0 0 14px #fff3a0)}}
+@keyframes ready-wiggle{0%,82%,100%{transform:rotate(0)}86%{transform:rotate(-9deg)}92%{transform:rotate(9deg)}}
+@keyframes title-drop{0%{transform:translateY(-120%)}65%{transform:translateY(14px)}100%{transform:none}}
+@keyframes title-deal{0%{transform:translateY(420px) scale(.6);opacity:0}100%{transform:none;opacity:1}}
+@keyframes title-hop{50%{transform:translateY(-12px)}}
+:is(#title-screen,.arriving) .title-sign{animation:title-drop .7s ease-out both}
+:is(#title-screen,.arriving) .title-card{animation:title-deal .5s calc(.45s + var(--i)*.09s) cubic-bezier(.2,.8,.3,1) both}
+.title-pip{animation:title-hop 1.8s ease-in-out infinite}
+.streak-cheer{animation:streak-cheer 1s ease-out both}
+body:not(.reduced) #app .map-controls .story-play,.title-play{animation:play-glow 2.2s ease-in-out infinite}
+body:not(.reduced) .goal-row.is-ready>.game-icon{animation:ready-wiggle 2.8s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){
+ body:not(.reduced) #app .map-controls .story-play,.title-play,:is(#title-screen,.arriving) .title-card,.title-pip,:is(#title-screen,.arriving) .title-sign,body:not(.reduced) .goal-row.is-ready>.game-icon,.streak-cheer{animation:none}
+}

@@ -1,12 +1,22 @@
-// Cookies remember permission only; full saves exceed cookie limits and use localStorage.
+import {showTitle} from './title-screen.mjs';
+// Everything the browser game keeps on the device. Nothing is written before the player chooses.
+export const storageKeys=['meadow-storage-consent','meadow-peaks-profile','meadow-peaks-backup'];
+const clearOldCookie=()=>{if(document.cookie.includes('meadow_storage='))document.cookie='meadow_storage=; Max-Age=0; Path=/; SameSite=Lax';};
+// Read the saved choice. A blocked or empty store counts as not saving.
+export function savingAllowed(){try{return localStorage.getItem('meadow-storage-consent')==='yes';}catch{return false;}}
+// Record the choice to save. Returns false when the browser blocks storage.
+export function allowSaving(){try{localStorage.setItem('meadow-storage-consent','yes');return true;}catch{return false;}}
+// Remove every saved item, including the cookie written by versions before 2.6.
+export function eraseStorage(){for(const key of storageKeys)localStorage.removeItem(key);clearOldCookie();}
+// On a first visit, wait for the title screen. The caller must not touch storage when saving is off.
 export async function requireStorageConsent(){
- if(globalThis.meadowDesktop)return;
- let agreed=false;try{agreed=localStorage.getItem('meadow-storage-consent')==='yes';}catch{}
- if(agreed)return;
- const dialog=document.querySelector('#dialog'),modal=document.querySelector('#modal'),close=dialog.querySelector('.close');
- close.hidden=true;modal.innerHTML=`<section class="consent-panel"><div class="consent-art" aria-hidden="true">✿</div><h2>Your adventure, saved here</h2><p>Allow this game to save cards, coins, collections and progress on this device?</p><p>We use browser storage for your save and a small cookie to remember your choice. Nothing is sent to a server. Clearing browser data removes this save; you can export backups in Settings.</p><button class="story-play" id="allow-storage">Allow local saving &amp; play</button><p id="consent-error" role="status"></p></section>`;
- // Keep blocked interactions from starting the game before the storage choice is resolved.
- const prevent=e=>e.preventDefault();dialog.addEventListener('cancel',prevent);dialog.showModal();
- await new Promise(resolve=>modal.querySelector('#allow-storage').addEventListener('click',()=>{try{localStorage.setItem('meadow-storage-consent','yes');document.cookie='meadow_storage=yes; Max-Age=31536000; Path=/; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');resolve();}catch{modal.querySelector('#consent-error').textContent='Saving is blocked by your browser. Allow storage for this site, then try again.';}}));
- dialog.removeEventListener('cancel',prevent);dialog.close();close.hidden=false;
+ if(globalThis.meadowDesktop)return {firstVisit:false,saving:true};
+ // Earlier versions repeated the permission in a cookie. The game no longer uses any.
+ clearOldCookie();
+ if(savingAllowed())return {firstVisit:false,saving:true};
+ let saving=false;
+ await showTitle({label:'Play',note:'Your progress is saved on this device only. No tracking, ads or cookies.',
+  confirm:()=>{saving=allowSaving();return saving?'':'Your browser is blocking saves. Allow storage for this site, or play without saving.';},
+  skip:()=>{saving=false;}});
+ return {firstVisit:true,saving};
 }

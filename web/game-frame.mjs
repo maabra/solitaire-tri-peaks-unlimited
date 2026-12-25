@@ -40,6 +40,14 @@ if(typeof document!=='undefined'){
   const crest=Math.min(48,Math.max(14,margin*1.25));style.setProperty('--frame-crest-height',crest+'px');style.setProperty('--frame-crest-width',crest*3+'px');
   offsets();
  };
+ // Phones are smaller than the cabinet. Ask the browser for a layout viewport that holds all of
+ // it, so the page is scaled as one picture and every pointer coordinate stays correct.
+ const viewportTag=document.querySelector('meta[name=viewport]'),touch=matchMedia('(pointer: coarse)');
+ const fitPhone=()=>{const sideways=innerWidth>innerHeight,edge=sideways?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height);
+  const content=touch.matches&&edge<1280?`width=${Math.max(1280,Math.ceil(720*innerWidth/innerHeight))}`:'width=device-width,initial-scale=1';
+  if(viewportTag&&viewportTag.content!==content)viewportTag.content=content;
+  document.documentElement.classList.toggle('hold-sideways',touch.matches&&!sideways&&edge<700);};
+ fitPhone();addEventListener('resize',fitPhone);
  const decorations=document.createElement('div');decorations.id='frame-ornaments';decorations.setAttribute('aria-hidden','true');decorations.innerHTML='<i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><i class="crest top"></i><i class="crest bottom"></i>';document.documentElement.append(decorations);
  fit();addEventListener('resize',fit);new ResizeObserver(fit).observe(document.documentElement);
  addEventListener('scroll',offsets,true);

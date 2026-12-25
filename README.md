@@ -4,7 +4,9 @@ A cozy solitaire journey with Pip, illustrated villages, spinning cards and litt
 
 **[Play online](https://maabra.github.io/solitaire-tri-peaks-unlimited/)** · [Windows downloads](https://github.com/maabra/solitaire-tri-peaks-unlimited/releases) · [Source](https://github.com/maabra/solitaire-tri-peaks-unlimited)
 
-![A scrolling village map inside a blossom-covered wooden frame](docs/screenshots/map.png)
+![The title screen: a carved Meadow Peaks sign, a hand of cards, Pip and a Play button](docs/screenshots/title.png)
+
+![A scrolling village map with prizes to collect and a large Play button](docs/screenshots/map.png)
 
 ## A journey with an end
 
@@ -47,7 +49,7 @@ The first chapter introduces Gem Garden, the daily picnic, Lucky Wheel, albums, 
 
 Helpers unlock through progress and obstacle discovery. Pip introduces places, explains tools, and offers a tip after repeated mistakes. Rewards are saved before their animations, so interrupted effects cannot duplicate prizes.
 
-![Purchase confirmation, owned quantities and prices on the illustrated shop board](docs/screenshots/shop.png)
+![Purchase confirmation, owned quantities and prices in the helper shop](docs/screenshots/shop.png)
 
 ## More little adventures
 
@@ -75,11 +77,11 @@ The game occupies a fixed **1280 × 720** scene, centered over blurred scenery. 
 
 Cards arc, flip and sparkle into the waste. Blossoms decorate the outside frame; controls stay inside the playing area. Settings include reduced motion, hints, illustrated-scene or collected-table play, and separate sound and music volume controls. Fonts and game assets are bundled locally.
 
-![Audio, hints and table appearance on the illustrated Settings book](docs/screenshots/settings.png)
+![Audio, hints and table appearance in Settings](docs/screenshots/settings.png)
 
 ## Your adventure stays yours
 
-There are no ads, paid purchases, accounts or online reward requirements. The browser asks permission to save locally. Windows and browser saves are independent; use **Settings → Saved adventure → Export / Import** to move backups between them. Browser progress belongs to its browser and site origin.
+There are no ads, paid purchases, accounts or online reward requirements. On a first visit you choose whether the browser saves your progress. The game uses no cookies or tracking, and **Settings** holds the privacy notice and a button that deletes your save. Windows and browser saves are independent; use **Settings → Saved adventure → Export / Import** to move backups between them. Browser progress belongs to its browser and site origin.
 
 Older saves migrate without losing coins, hearts or helpers. Progress in retained levels stays in place. Retired level records are archived inside the exported save, and earned designs from repeated chapters map to their original art. An unfinished hand beyond level 10,000 continues as an endless hand with its board intact. Invalid saves are rejected; backup recovery and stale-tab checks protect existing progress.
 

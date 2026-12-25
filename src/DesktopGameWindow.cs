@@ -34,10 +34,13 @@ internal sealed partial class DesktopGameWindow:Form
         try
         {
             string? runtime=await DesktopAssets.Runtime();
-            var options=new CoreWebView2EnvironmentOptions();
+            // Keep crash reports on this computer instead of sending them to Microsoft.
+            var options=new CoreWebView2EnvironmentOptions{IsCustomCrashReportingEnabled=true};
             var environment=await CoreWebView2Environment.CreateAsync(runtime,Path.Combine(DesktopAssets.Root,smoke||checking?"browser-check":"browser"),options);
             await browser.EnsureCoreWebView2Async(environment);var core=browser.CoreWebView2;
             core.Settings.AreDevToolsEnabled=false;core.Settings.AreDefaultContextMenusEnabled=false;core.Settings.IsStatusBarEnabled=false;
+            // Only packaged pages can load, so SmartScreen lookups would add nothing but traffic.
+            core.Settings.IsReputationCheckingRequired=false;
 
             // Inject the native save before application modules run, so the shared interface starts
             // from the desktop profile rather than briefly creating a separate browser adventure.
@@ -63,8 +66,8 @@ internal sealed partial class DesktopGameWindow:Form
             core.NavigationCompleted+=async(_,e)=>
             {
                 if(loaded||initializingNavigation||!core.Source.StartsWith(Origin,StringComparison.Ordinal))return;initializingNavigation=true;if(!e.IsSuccess){Fail(new InvalidOperationException("Could not load the packaged game interface: "+e.WebErrorStatus));return;}
-                for(int i=0;i<120;i++){if(await core.ExecuteScriptAsync("!!document.querySelector('.story-node')")=="true")break;await Task.Delay(50);}
-                if(await core.ExecuteScriptAsync("!!document.querySelector('.story-node')")!="true"){Fail(new InvalidOperationException("The packaged game interface did not initialize. Your save is preserved."));return;}
+                for(int i=0;i<120;i++){if(await core.ExecuteScriptAsync("document.body.classList.contains('ready')")=="true")break;await Task.Delay(50);}
+                if(await core.ExecuteScriptAsync("document.body.classList.contains('ready')")!="true"){Fail(new InvalidOperationException("The packaged game interface did not initialize. Your save is preserved."));return;}
                 loaded=true;loading.Hide();browser.Focus();StartupDiagnostics.Write("MeadowPeaks-startup.txt","PASS: shared Windows/web interface loaded from packaged local assets. Profile loaded; active level "+profile.Active?.Level);
                 if(checking){timeout.Stop();Close();}else if(smoke)await SmokeSharedUi();
             };
@@ -78,10 +81,21 @@ internal sealed partial class DesktopGameWindow:Form
         if(!e.Source.StartsWith(Origin,StringComparison.Ordinal))return;
         try
         {
-            using var data=JsonDocument.Parse(e.WebMessageAsJson);if(data.RootElement.GetProperty("type").GetString()!="save"||smoke||checking)return;
+            using var data=JsonDocument.Parse(e.WebMessageAsJson);string? type=data.RootElement.GetProperty("type").GetString();if(smoke||checking)return;
+            if(type=="erase"){Erase();return;}
+            if(type!="save")return;
             string json=data.RootElement.GetProperty("profile").GetRawText();DesktopProfileBridge.Save(json);
         }
         catch(Exception error){StartupDiagnostics.Write("MeadowPeaks-save-error.txt",error.ToString());browser.CoreWebView2.ExecuteScriptAsync("document.querySelector('#toast').textContent='Could not save progress. Export your adventure from Settings.';document.querySelector('#toast').classList.add('show');");}
+    }
+    // Delete the player's save on request, then close so the injected old profile cannot be written back.
+    void Erase()
+    {
+        string result="Your save was deleted. Meadow Peaks will now close, and a new adventure begins next time.";
+        try{DesktopProfileBridge.Erase();}
+        catch(Exception error) when(error is IOException or UnauthorizedAccessException){result="Your save could not be deleted completely. Meadow Peaks will now close.\n\n"+error.Message;}
+        MessageBox.Show(this,result,"Meadow Peaks");
+        closing=true;Close();
     }
     // Report startup failure and record diagnostics rather than leaving an unexplained loading screen.
     void Fail(Exception error){closing=true;timeout.Stop();if(smoke)StartupDiagnostics.Write("smoke-result.txt",error.ToString());StartupDiagnostics.Error(error,smoke||checking);Close();}
