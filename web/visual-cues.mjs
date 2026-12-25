@@ -17,7 +17,7 @@ export function visualizeMenu(root){
  if(event){const notes=[...event.querySelectorAll(':scope > p,:scope > small')].filter(p=>!p.classList.contains('event-feedback')&&p.textContent.trim().length>90);
   if(notes.length){const details=document.createElement('details');details.className='field-notes';details.innerHTML='<summary><span aria-hidden="true">i</span> Details</summary>';notes.forEach(p=>details.append(p));event.append(details);}}
  root.querySelectorAll('button[data-action]').forEach(button=>{
-  if(button.matches('.menu-tile,.event-tile,.album-category,.info-button,.shell-close,.skin-card button')||button.closest('.hunt-board'))return;
+  if(button.matches('.menu-tile,.event-tile,.album-category,.info-button,.shell-close,.skin-card button')||button.closest('.hunt-board,.game-menu'))return;
   const action=button.dataset.action,[type,id]=action.split(':');
   if(type==='ev'&&destinations[id]){const [icon,label]=destinations[id];visualButton(button,icon,label);}
   else if(controls[action]&&!button.closest('.menu-navigation')){const [icon,label]=controls[action];visualButton(button,icon,label);}
