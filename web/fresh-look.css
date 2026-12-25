@@ -1944,7 +1944,7 @@
  }
  body.playing .stock-fan i{
   position:absolute !important;
-  left:calc(var(--i)*-7px) !important;
+  left:calc(var(--i)*-4px) !important;
   top:0 !important;
   width:98px !important;
   height:137px !important;
@@ -1957,10 +1957,10 @@
   box-shadow:-1px 0 3px #2a150899 !important;
  }
  body.playing .board-shell>.hand-row{
-  padding-left:64px !important;
+  padding-left:198px !important;
  }
  body.playing .hand-row .stock-pile{
-  margin-left:80px !important;
+  margin-left:46px !important;
  }
  /* Home: the title scene again, now with prizes and places to go. */
  body.at-home #app{
