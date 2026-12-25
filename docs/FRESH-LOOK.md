@@ -20,6 +20,8 @@ styles. It sits in a cascade layer; the note at the top of the file explains why
 - `game-menu.mjs`: the Menu button's page. Every option in the game has a tile here, with its name
   spelled out. A new place to visit needs a tile, and its action needs a case in `act()`; the test
   checks this.
+- `stock-pile.mjs`: the curved draw pile. One function places a card at a given depth; the still pile and
+  the slide forward after each draw both use it.
 
 Readability rules, for players over 50: no text below 15 pixels in the 1280 × 720 scene, dark brown
 on parchment or cream on wood, a 20-pixel margin around the scene, and one gold star (`stars`).

@@ -1936,7 +1936,7 @@
   white-space:nowrap !important;
   text-shadow:none !important;
  }
- /* The stock fans out to the left, one edge for each card that is left. */
+ /* The stock curves away to the left behind its front card; stock-pile.mjs places the layers. */
  body.playing .stock-fan{
   position:absolute !important;
   inset:0 !important;
@@ -1944,24 +1944,27 @@
  }
  body.playing .stock-fan i{
   position:absolute !important;
-  left:calc(var(--i)*-4px) !important;
+  left:0 !important;
   top:0 !important;
   width:98px !important;
   height:137px !important;
   border-radius:10px !important;
   background:url('assets/wood/card-back.png') center/100% 100% no-repeat !important;
-  box-shadow:-1px 0 2px #2a150899 !important;
+  box-shadow:0 0 0 2px #fff3d0,-3px 2px 5px #2a150899 !important;
  }
  body.playing .stock-pile .card[data-action=draw]{
   position:relative !important;
-  box-shadow:-1px 0 3px #2a150899 !important;
+  box-shadow:0 0 0 2px #fff3d0,-3px 2px 5px #2a150899 !important;
  }
  body.playing .board-shell>.hand-row{
   padding-left:0 !important;
   padding-right:62px !important;
  }
  body.playing .hand-row .stock-pile{
-  margin-left:46px !important;
+  margin-left:50px !important;
+ }
+ body.playing .stock-pile::before,body.playing .stock-pile::after{
+  content:none !important;
  }
  /* Menu button and menu: the one place that lists everything. */
  body>header nav{
