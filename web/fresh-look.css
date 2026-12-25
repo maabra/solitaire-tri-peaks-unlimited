@@ -2873,15 +2873,15 @@
  #app .stop-stars{
   left:50% !important;
   right:auto !important;
-  top:calc(100% - 1px) !important;
+  top:calc(100% + 9px) !important;
   bottom:auto !important;
   transform:translateX(-50%) !important;
   display:flex !important;
   justify-content:center !important;
   gap:0 !important;
-  padding:1px 7px !important;
+  padding:0 5px !important;
   border:2px solid #ffe7a0 !important;
-  border-radius:18px !important;
+  border-radius:12px !important;
   background:linear-gradient(#7a4520,#4a2812) !important;
   box-shadow:0 3px 4px #2a150866 !important;
   letter-spacing:0 !important;
@@ -2893,16 +2893,16 @@
  #app .stop-stars>b{
   display:grid !important;
   place-items:center !important;
-  width:26px !important;
-  height:26px !important;
+  width:18px !important;
+  height:18px !important;
   translate:none !important;
   font-size:0 !important;
   line-height:0 !important;
  }
  #app .stop-stars>b>.game-icon{
   display:block !important;
-  width:26px !important;
-  height:26px !important;
+  width:18px !important;
+  height:18px !important;
   margin:0 !important;
  }
  /* The level the player has reached is gold, with a flag planted beside it. */
@@ -2915,21 +2915,22 @@
  #app .map-stop:has(>.story-node.current)::before{
   content:'' !important;
   position:absolute !important;
-  inset:-14px -18px -18px !important;
-  border:5px solid #ffe36b !important;
+  inset:-7px -8px -11px !important;
+  border:4px solid #ffe36b !important;
   border-radius:50% !important;
-  box-shadow:0 0 16px 4px #ffe36bb0,inset 0 0 12px #fff3a1 !important;
+  box-shadow:0 0 9px 2px #ffe36bb0,inset 0 0 8px #fff3a1 !important;
   pointer-events:none !important;
  }
  #app .map-stop:has(>.story-node.current)>.here-flag{
   display:block !important;
-  left:calc(100% - 6px) !important;
+  left:calc(100% + 13px) !important;
   right:auto !important;
-  top:-46px !important;
+  top:-17px !important;
   bottom:auto !important;
-  width:64px !important;
-  height:92px !important;
+  width:48px !important;
+  height:61px !important;
   padding:0 !important;
+  animation:none !important;
   transform:none !important;
   border:0 !important;
   background:none !important;
@@ -2938,11 +2939,63 @@
  }
  #app .map-stop:has(>.story-node.current)>.here-flag.flag-left{
   left:auto !important;
-  right:calc(100% - 6px) !important;
+  right:calc(100% + 13px) !important;
   transform:scaleX(-1) !important;
  }
  #app .here-flag::after{
   display:none !important;
+ }
+ #app .map-viewport{
+  cursor:grab !important;
+  user-select:none !important;
+ }
+ #app .map-viewport.is-dragging,#app .map-viewport.is-dragging *{
+  cursor:grabbing !important;
+ }
+ /* Twenty painted frames of waving cloth. The pole leans from its foot, which the stones hide. */
+ .here-flag>.flag-sway,.here-flag .flag-cloth{
+  position:absolute !important;
+  inset:0 !important;
+  display:block !important;
+  transform-origin:20% 96% !important;
+ }
+ .here-flag .flag-cloth{
+  background:url('assets/map/checkpoint-flag.webp') 0 0/2000% 100% no-repeat;
+ }
+ .here-flag>.flag-stones{
+  position:absolute !important;
+  left:-5px !important;
+  bottom:-4px !important;
+  width:36px !important;
+  height:15px !important;
+  background:url('assets/map/checkpoint-stones.webp') center/100% 100% no-repeat !important;
+ }
+ /* The sign of a special level stands on the free side of its step, clear of flag and stars. */
+ #app .map-stop>.level-kind-badge{
+  top:22px !important;
+  left:-31px !important;
+  right:auto !important;
+  box-sizing:border-box !important;
+  width:28px !important;
+  height:28px !important;
+ }
+ #app .map-stop:has(>.flag-left)>.level-kind-badge{
+  left:auto !important;
+  right:-31px !important;
+ }
+ /* Side buttons: badges sit on the round picture, inside the column that scrolls. */
+ #app .map-dock-scroll{
+  padding:12px 0 !important;
+  mask-image:none !important;
+ }
+ #app .map-dock :is(.new-feature-badge,.activity-ready){
+  top:-2px !important;
+  right:20px !important;
+  bottom:auto !important;
+ }
+ #app .map-dock .map-icon:has(>.new-feature-badge)>.activity-ready{
+  left:20px !important;
+  right:auto !important;
  }
  /* The menu: the next hand, four picture prizes, and a shelf of wooden buttons. */
  .game-menu{
@@ -3269,9 +3322,11 @@ body:not(.reduced) .goal-row.is-ready>.game-icon{animation:ready-wiggle 2.8s eas
 }
 @media(prefers-reduced-motion:no-preference){
  body:not(.reduced) .map-stop:has(>.story-node.current)::before{animation:checkpoint-glow 2.2s ease-in-out infinite}
- body:not(.reduced) .flag-cloth{animation:flag-wave 2.6s ease-in-out infinite;transform-origin:14px 28px}
+ body:not(.reduced) .flag-cloth{animation:flag-wave 1.7s steps(20,jump-none) infinite}
+ body:not(.reduced) .flag-sway{animation:flag-sway 4.2s ease-in-out infinite}
  .turning-phone{animation:turn-phone 3.2s ease-in-out infinite;transform-origin:100px 75px}
 }
 @keyframes checkpoint-glow{50%{scale:1.07;opacity:.65}}
-@keyframes flag-wave{50%{transform:skewY(-5deg) scaleX(.93)}}
+@keyframes flag-wave{from{background-position:0 0}to{background-position:100% 0}}
+@keyframes flag-sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(3deg)}}
 @keyframes turn-phone{0%,25%{transform:none}55%,90%{transform:rotate(-90deg)}100%{transform:none}}
