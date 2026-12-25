@@ -1,7 +1,7 @@
 import {gameIcon} from './game-art.mjs';
 
-const destinations={trail:['dice','Trail'],memory:['pairs','Pairs'],album:['album','Album'],missions:['missions','Picnic'],voyage:['boat','Voyage'],tournament:['trophy','Trophies'],hunt:['arrow','Hunt'],bingo:['bingo','Bingo'],regatta:['helm','Regatta'],balloon:['balloon','Flight'],travel:['travel','Travel'],milestones:['medal','Milestones'],chest:['chest','Chest'],postcard:['postcard','Postcards'],tickets:['ticket','Trail'],customize:['studio','Card studio'],hub:['compass','Activities'],eventPlay:['play','Play cards']};
-const controls={shop:['bag','Shop'],gems:['gems','Garden'],continue:['play','Play'],map:['mapRoute','Map'],events:['compass','Activities'],guide:['ruleBook','Cards'],birdHelp:['pipGuide','Pip'],replay:['restart','Replay'],undo:['undo','Undo'],gemHint:['hint','Match'],starHunt:['stars','Stars'],export:['export','Export'],import:['import','Import'],fullscreen:['fullscreen','Full screen']};
+const destinations={trail:['dice','Treasure'],memory:['pairs','Pairs'],album:['album','Album'],missions:['missions','Picnic'],voyage:['boat','Voyage'],tournament:['trophy','Trophies'],hunt:['arrow','Hunt'],bingo:['bingo','Bingo'],regatta:['helm','Regatta'],balloon:['balloon','Flight'],travel:['travel','Travel'],milestones:['medal','Milestones'],chest:['chest','Chest'],postcard:['postcard','Postcards'],tickets:['ticket','Tickets'],customize:['studio','Card studio'],hub:['compass','Adventures'],eventPlay:['play','Play cards']};
+const controls={shop:['bag','Shop'],gems:['gems','Gem Garden'],continue:['play','Play'],map:['mapRoute','Map'],events:['compass','Adventures'],guide:['ruleBook','How to play'],birdHelp:['pipGuide','Pip'],replay:['restart','Replay'],undo:['undo','Undo'],gemHint:['hint','Show a match'],starHunt:['stars','Find missing stars'],export:['export','Export'],import:['import','Import'],fullscreen:['fullscreen','Full screen']};
 // Build a visual action with its generated icon and readable caption.
 export function visualButton(button,icon,label){
  const original=button.getAttribute('aria-label')||button.textContent.trim();
@@ -17,7 +17,7 @@ export function visualizeMenu(root){
  if(event){const notes=[...event.querySelectorAll(':scope > p,:scope > small')].filter(p=>!p.classList.contains('event-feedback')&&p.textContent.trim().length>90);
   if(notes.length){const details=document.createElement('details');details.className='field-notes';details.innerHTML='<summary><span aria-hidden="true">i</span> Details</summary>';notes.forEach(p=>details.append(p));event.append(details);}}
  root.querySelectorAll('button[data-action]').forEach(button=>{
-  if(button.matches('.event-tile,.album-category,.info-button,.shell-close,.skin-card button')||button.closest('.hunt-board'))return;
+  if(button.matches('.menu-tile,.event-tile,.album-category,.info-button,.shell-close,.skin-card button')||button.closest('.hunt-board'))return;
   const action=button.dataset.action,[type,id]=action.split(':');
   if(type==='ev'&&destinations[id]){const [icon,label]=destinations[id];visualButton(button,icon,label);}
   else if(controls[action]&&!button.closest('.menu-navigation')){const [icon,label]=controls[action];visualButton(button,icon,label);}

@@ -26,9 +26,13 @@ Choose an uncovered card one rank higher or lower than the waste card. Ace conne
 
 Most hands are short. The 128 formation families include fans, bouquets, loops, terraces and stacks. Occasional long gardens introduce deeper formations of 60, 80, 104 or 120 cards. Bonus and special-goal levels add variety along the road.
 
-Play opens a compact notice-board preview before starting. Pausing, browsing and resuming are free. Losing or leaving an unfinished attempt costs one heart; rewards and Gem Garden provide more. You start with three hearts and can keep up to 999.
+Play starts the hand at once. Choosing a level on the map opens a compact notice-board preview first. Pausing, browsing and resuming are free. Losing or leaving an unfinished attempt costs one heart; rewards and Gem Garden provide more. You start with three hearts and can keep up to 999.
 
 ![A compact illustrated level preview](docs/screenshots/preview.png)
+
+The green **Menu** button stays in the top right corner on every screen. It lists every option in four groups: Play, Prizes, My things and Help. Places that are still closed say which level opens them.
+
+![The Menu with sixteen large, labelled choices](docs/screenshots/menu.png)
 
 ## Discover along the road
 

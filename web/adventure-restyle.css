@@ -18,7 +18,7 @@
 #modal .event-hub .event-tile{position:relative;display:grid;grid-template-columns:65px minmax(0,1fr);grid-template-rows:auto auto;align-content:center;align-items:center;text-align:left;column-gap:9px;min-height:108px;padding:13px 12px;border-radius:23px 16px 23px 16px;background:linear-gradient(135deg,#fff9d8,#e5f1d5);border:2px solid #fff0b9;color:#285b62;box-shadow:0 5px #98af83,inset 0 2px #fff;overflow:visible}
 #modal .event-tile>.game-icon{grid-row:1/3;width:61px;height:61px;filter:drop-shadow(0 4px 1px #58684333)}
 #modal .event-tile strong{font-size:17px;line-height:1.2;min-width:0;overflow-wrap:anywhere}
-#modal .event-tile .activity-status{font-size:12px;color:#526d60;margin:5px 0 0;line-height:1.4}
+#modal .event-tile .activity-status{font-size:16px;color:#526d60;margin:5px 0 0;line-height:1.4}
 #modal .event-tile:nth-child(3n+2){background:linear-gradient(135deg,#fff9e4,#e4e6ff);box-shadow:0 5px #a197bc,inset 0 2px #fff}
 #modal .event-tile:nth-child(3n){background:linear-gradient(135deg,#fff9e4,#ffdfbd);box-shadow:0 5px #c3a079,inset 0 2px #fff}
 #modal .visual-totals{width:fit-content;max-width:100%;margin:14px auto 20px;background:linear-gradient(#fff8dc,#ffe6a2);border-radius:30px;border-color:#eccb78;box-shadow:0 3px #d1ae68;padding:9px 22px}
@@ -28,7 +28,7 @@
 #modal .shop article>.icon>.game-icon{width:72px;height:72px;filter:drop-shadow(0 4px 2px #927b4a44)}
 #modal .shop article h3{font-size:19px;line-height:1.15;text-align:center;margin:0;color:#356b72}
 #modal .shop .basket-count{background:#edf0dc;border-radius:20px;padding:3px 10px}
-.helper-description{width:100%;text-align:center;font-size:12px}.helper-description summary{cursor:pointer;color:#567377;padding:5px;font-weight:800}.helper-description p{font-size:12px!important;margin:5px 0!important;line-height:1.5}
+.helper-description{width:100%;text-align:center;font-size:16px}.helper-description summary{cursor:pointer;color:#567377;padding:5px;font-weight:800}.helper-description p{font-size:16px!important;margin:5px 0!important;line-height:1.5}
 #modal .shop article>button:last-child{margin-top:auto;width:100%;min-height:42px}
 #modal .event-row,#modal .goal{background:linear-gradient(110deg,#fffdf2,#edf3e3);border:1px solid #c7d6b5;border-radius:19px;padding:13px;margin:11px 0;box-shadow:0 3px #cccfad;gap:12px}
 #modal .reward-track>article,#modal .sticker-card,#modal .skin-card,#modal .album-category{border-color:#d8c48c;background:linear-gradient(#fffdf1,#f3eccb);box-shadow:0 4px #baa77c;border-radius:19px}
@@ -46,7 +46,7 @@
 #app>.cards-grid .tile{padding:20px 22px;background:linear-gradient(135deg,#fff9e9,#e7efda);border:2px solid #ffe9af;box-shadow:0 5px #9fba8d;min-width:0}
 #app>.cards-grid .tile:nth-child(2){background:linear-gradient(135deg,#fff9e9,#d6eef0);box-shadow:0 5px #84b5b7}
 #app>.cards-grid .tile:nth-child(3){background:linear-gradient(135deg,#fff9e9,#f3ddf2);box-shadow:0 5px #b69cc2}
-#app>.cards-grid .icon{height:65px;font-size:45px}#app>.cards-grid h3{color:#326a72}#app>.cards-grid p{font-size:14px}
-@container game (max-width:700px){#modal .dialog-content{padding:14px 13px 21px}#modal .panel-heading{padding:11px 12px;gap:10px}#modal .panel-heading h2{font-size:23px}#modal .heading-art{width:45px;height:45px;flex-basis:45px}#modal .heading-art>.game-icon{width:39px;height:39px}#modal .event-hub{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#modal .event-hub .event-tile{display:flex;flex-direction:column;text-align:center;min-height:142px;padding:12px 7px;gap:5px}#modal .event-tile strong{font-size:15px}#modal .event-tile .activity-status{font-size:11px;margin:0}#modal .shop{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#modal .shop article{padding:12px 8px 14px}#modal .shop article h3{font-size:16px}#modal .audio-sliders{grid-template-columns:1fr}#app>.hero{padding:23px 20px}#app>.cards-grid .tile{padding:17px}#modal .menu-navigation{padding:9px 12px}}
+#app>.cards-grid .icon{height:65px;font-size:45px}#app>.cards-grid h3{color:#326a72}#app>.cards-grid p{font-size:17px}
+@container game (max-width:700px){#modal .dialog-content{padding:14px 13px 21px}#modal .panel-heading{padding:11px 12px;gap:10px}#modal .panel-heading h2{font-size:23px}#modal .heading-art{width:45px;height:45px;flex-basis:45px}#modal .heading-art>.game-icon{width:39px;height:39px}#modal .event-hub{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#modal .event-hub .event-tile{display:flex;flex-direction:column;text-align:center;min-height:142px;padding:12px 7px;gap:5px}#modal .event-tile strong{font-size:17px}#modal .event-tile .activity-status{font-size:15px;margin:0}#modal .shop{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#modal .shop article{padding:12px 8px 14px}#modal .shop article h3{font-size:16px}#modal .audio-sliders{grid-template-columns:1fr}#app>.hero{padding:23px 20px}#app>.cards-grid .tile{padding:17px}#modal .menu-navigation{padding:9px 12px}}
 #modal .event-panel{min-width:0;max-width:100%}#modal .activity-tabs{width:100%;max-width:100%;min-width:0}#modal .event-panel>*{min-width:0}
 #modal .activity-tabs{overflow-x:auto!important;overflow-y:hidden!important;padding-top:8px;padding-bottom:13px}

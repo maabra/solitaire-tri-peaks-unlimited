@@ -26,9 +26,9 @@ export async function presentCompletion(hand,stillCurrent,done){
 }
 // Animate the displayed stars and totals from the already-committed win reward.
 export function animateResults(root,stars,coins){
- const amounts=root.querySelectorAll('[data-result-coins]');
+ const amounts=root.querySelectorAll('[data-result-coins],[data-result-score]');
  if(reduced())return;
  for(const [i,star]of [...root.querySelectorAll('.result-star.earned')].entries())star.animate([{transform:'scale(.2)',opacity:0},{transform:'scale(1.35)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{duration:motion.star,delay:i*motion.starStagger,fill:'backwards'});
  const begin=performance.now();/* Advance displayed result totals and stop when the target panel has been removed. */
- function frame(now){if(!root.isConnected)return;const t=Math.min(1,(now-begin)/motion.resultCount);for(const el of amounts)el.textContent=Math.round(coins*(1-(1-t)**3)).toLocaleString();if(t<1)requestAnimationFrame(frame);}requestAnimationFrame(frame);
+ function frame(now){if(!root.isConnected)return;const t=Math.min(1,(now-begin)/motion.resultCount);for(const el of amounts)el.textContent=Math.round((el.dataset.resultScore?+el.dataset.resultScore:coins)*(1-(1-t)**3)).toLocaleString();if(t<1)requestAnimationFrame(frame);}requestAnimationFrame(frame);
 }
