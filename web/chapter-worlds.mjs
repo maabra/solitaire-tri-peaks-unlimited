@@ -13,12 +13,11 @@ function load(src){if(src.startsWith('data:'))return new Promise((resolve,reject
 export async function chapterPicture(chapter){
  const index=collectionIndex(chapter);return index===0?'assets/map-meadow-720p.png':'assets/maps/chapter-'+String(index+1).padStart(3,'0')+'.webp';
 }
-// Crop a landscape view for the chapter postcard.
+// Ground that covers the join between the two parts of a chapter map.
+export const chapterClearing=chapter=>'assets/maps/clearing-'+String(collectionIndex(chapter)+1).padStart(3,'0')+'.webp';
+// Each chapter postcard is a landscape view of its painting, without the level path.
 export async function chapterPostcard(chapter){
- if(collectionIndex(chapter)===0)return 'assets/story-meadow.png';
- const image=await load(await chapterPicture(chapter)),canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=Math.round(image.width*2/3);
- canvas.getContext('2d').drawImage(image,0,Math.round(image.height*.12),canvas.width,canvas.height,0,0,canvas.width,canvas.height);
- return canvas.toDataURL('image/jpeg',.92);
+ const index=collectionIndex(chapter);return index===0?'assets/story-meadow.png':'assets/maps/postcard-'+String(index+1).padStart(3,'0')+'.webp';
 }
 // Crop a small destination preview from the same mural used by the full map.
 export async function chapterThumbnail(chapter){const url=await chapterPicture(chapter),image=await load(url),canvas=document.createElement('canvas');canvas.width=120;canvas.height=260;canvas.getContext('2d').drawImage(image,0,Math.max(0,image.height-image.width*260/120),image.width,Math.min(image.height,image.width*260/120),0,0,120,260);return canvas.toDataURL('image/jpeg',.85);}

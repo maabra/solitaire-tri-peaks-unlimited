@@ -2,12 +2,13 @@
 // Geometry assertions do not claim pixel-level obstacle detection within the paintings.
 import assert from 'node:assert/strict';
 import {chapterCorridors} from '../generated-content.mjs';
-import {roadFor,terrainX,chapterGateState,MAP_WIDTH,MAP_HEIGHT,MEADOW_TILE_HEIGHT} from '../adventure-map.mjs';
+import {roadFor,terrainX,chapterGateState,MAP_WIDTH,MAP_HEIGHT,MEADOW_TILE_HEIGHT,MURAL_JOIN} from '../adventure-map.mjs';
 
 assert.equal(chapterCorridors.length,100);
 for(let chapter=1;chapter<=100;chapter++){
  const row=chapterCorridors[chapter-1],road=roadFor(chapter);
- assert.equal(row.length,17);
+ assert.equal(row.length,chapter===1?17:63);
+ if(chapter>1)assert.ok(Math.abs(terrainX(chapter,MURAL_JOIN)-terrainX(chapter,MURAL_JOIN-1))<3,'Both parts of the map must meet on the same ground');
  assert.equal(road.stops.length,100);
  assert.ok(road.gate[1]+90<road.stops.at(-1)[1]-35,'Gate must clear the final stop');
  for(const [x,y] of road.points){

@@ -29,7 +29,8 @@ sticker-atlas.png: original 10x10 collectible tile painting.
 tables/: six seamless cloth and wood tiles, and transparent corner ornaments cut from
 the earlier table paintings. table-art.mjs paints each card table from them at the size
 it is shown, so a table is never stretched.
-maps/: one 960x6200 mural for each chapter from 2 to 100. scenes/: eight 1440x1440
+maps/: for each chapter from 2 to 100, one 960x6200 mural with its level path, the open
+ground that joins the two parts of the map, and a 720x480 postcard. scenes/: eight 1440x1440
 side-mode paintings. Both were enlarged four times from the original sheets with
 Real-ESRGAN (x4plus-anime model, BSD-3-Clause). The model is not part of the game.
 chapter-worlds.png: original 4x4 destination overview artwork.

@@ -4,21 +4,24 @@ export const MAP_WIDTH=960,MAP_HEIGHT=9400;
 import {chapterCorridors} from './generated-content.mjs';
 const cache=new Map();
 export const MEADOW_TILE_HEIGHT=MAP_WIDTH*1672/940;
-// Height of a chapter mural at its natural shape. The map is longer, so the mural starts at the top and a
-// mirrored copy of its lower part continues below it. The two fade together over MURAL_BLEND pixels.
-export const MURAL_HEIGHT=6200,MURAL_BLEND=400;
+// Height of a chapter mural at its natural shape. The map is longer, so the mural fills the top and a mirrored
+// copy of its lower part continues from MURAL_JOIN. The painted routes are made to meet exactly at that height.
+export const MURAL_HEIGHT=6200,MURAL_JOIN=6000;
 // Use the same coordinates as the scenery CSS: a repeating meadow, or a mural and its mirrored lower part.
 export function terrainX(chapter,y){
  const index=((chapter-1)%chapterCorridors.length+chapterCorridors.length)%chapterCorridors.length,row=chapterCorridors[index];
  if(index===0)return corridorX(row,((y-MAP_HEIGHT)%MEADOW_TILE_HEIGHT+MEADOW_TILE_HEIGHT)%MEADOW_TILE_HEIGHT/MEADOW_TILE_HEIGHT);
- const lower=smooth(Math.max(0,Math.min(1,(y-MURAL_HEIGHT+MURAL_BLEND)/MURAL_BLEND)));
- const upperX=lower<1?corridorX(row,Math.max(0,Math.min(1,y/MURAL_HEIGHT))):0,lowerX=lower>0?MAP_WIDTH-corridorX(row,Math.min(1,(y-MAP_HEIGHT+MURAL_HEIGHT)/MURAL_HEIGHT)):0;
- return upperX*(1-lower)+lowerX*lower;
+ return y<MURAL_JOIN?muralX(row,y):MAP_WIDTH-muralX(row,y-MAP_HEIGHT+MURAL_HEIGHT);
 }
 const smooth=f=>f*f*(3-2*f);
-// Follow one painted corridor. Smoothstep stays inside it: no Catmull-Rom overshoot.
+// Follow the meadow corridor. Smoothstep stays inside it: no Catmull-Rom overshoot.
 function corridorX(row,t){
  const position=t*(row.length-1),i=Math.min(row.length-2,Math.floor(position));return MAP_WIDTH*(row[i]+(row[i+1]-row[i])*smooth(position-i))/100;
+}
+// Follow the ground painted into a mural. A uniform B-spline is smooth and never leaves the sampled range.
+function muralX(row,y){
+ const position=Math.max(0,Math.min(1,y/MURAL_HEIGHT))*(row.length-1),i=Math.min(row.length-2,Math.floor(position)),f=position-i,at=k=>row[Math.max(0,Math.min(row.length-1,i+k))];
+ return MAP_WIDTH*((1-f)**3*at(-1)+(3*f**3-6*f*f+4)*at(0)+(-3*f**3+3*f*f+3*f+1)*at(1)+f**3*at(2))/600;
 }
 // Cache the full chapter geometry so drawing, level positions and the gate share identical coordinates.
 export function roadFor(chapter=1){
