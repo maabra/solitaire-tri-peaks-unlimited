@@ -4,6 +4,8 @@ A cozy solitaire journey with Pip, illustrated villages, spinning cards and litt
 
 **[Play online](https://maabra.github.io/solitaire-tri-peaks-unlimited/)** · [Windows downloads](https://github.com/maabra/solitaire-tri-peaks-unlimited/releases) · [Source](https://github.com/maabra/solitaire-tri-peaks-unlimited)
 
+![The title screen: a carved Meadow Peaks sign, a hand of cards, Pip and a Play button](docs/screenshots/title.png)
+
 ![A scrolling village map with prizes to collect and a large Play button](docs/screenshots/map.png)
 
 ## A journey with an end
