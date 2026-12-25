@@ -20,6 +20,11 @@ styles. It sits in a cascade layer; the note at the top of the file explains why
 - `game-menu.mjs`: the Menu button's page. Every option in the game has a tile here, with its name
   spelled out. A new place to visit needs a tile, and its action needs a case in `act()`; the test
   checks this.
+- `pip-advice.mjs`: what Pip says at the table. It tries moves through the real rules, using only the
+  faces that are showing, and explains refused cards, warns about bombs and picks a rescue for a stuck
+  hand. Asking is free and never changes the hand. `pip.test.mjs` checks all of this.
+- `pip-ideas.mjs`: what Pip suggests on the home screen and map, read from saved progress.
+  `pip-helper.css` styles his perch, his bubble and his rescue line.
 - `stock-pile.mjs`: the curved draw pile. One function places a card at a given depth; the still pile and
   the slide forward after each draw both use it.
 

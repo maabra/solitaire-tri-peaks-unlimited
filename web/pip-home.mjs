@@ -1,37 +1,29 @@
 import {pipMarkup} from './pip-view.mjs';
 import {escapeHtml} from './ui-markup.mjs';
 
-const thoughts=[
- ['cheer','Solitaire is fun, one card at a time!'],
- ['think','A little luck, a little thinking. That’s solitaire!'],
- ['surprise','Every shuffle brings a little surprise.'],
- ['pointRight','Luck deals the cards. You choose the next move!'],
- ['curious','One higher or one lower… what will you pick?'],
- ['laugh','My favorite kind of adventure? A card adventure!'],
- ['reassure','A tricky hand? Take a breath and look again.'],
- ['star','A lovely streak starts with one little match.'],
- ['wave','Pull up a chair. Let’s play some solitaire!'],
- ['heart','Win or lose, I’m happy to play alongside you.'],
- ['think','Sometimes the next draw changes everything!'],
- ['celebrate','New cards, new chances, new little discoveries!']
-];
-
 // Its timer belongs to the home view, so leaving home cannot keep it running.
 class PipHome extends HTMLElement{
- // Choose an initial thought and start the home mascot's rotating messages.
+ // Build the bubble and start changing thoughts. The home screen supplies them through `source`.
  connectedCallback(){
-  this.index=Math.floor(Math.random()*thoughts.length);
-  this.innerHTML='<button class="pip-home-chat" type="button" title="Tap Pip for another thought"><span class="pip-home-bird"></span><span class="pip-home-bubble"><small>Pip says</small><span class="pip-home-thought"></span></span></button>';
-  this.querySelector('button').onclick=()=>this.advance();this.paint();
+  this.index=0;
+  this.innerHTML='<div class="pip-home-chat"><button class="pip-home-bird bird-help" type="button" aria-label="Another idea from Pip" title="Tap Pip for another idea"></button><div class="pip-home-bubble"><span class="pip-home-thought"></span></div></div>';
+  this.querySelector('.pip-home-bird').onclick=()=>this.advance();
   this.timer=setInterval(()=>{
    if(!document.hidden&&!document.querySelector('dialog[open]')&&!this.matches(':hover,:focus-within'))this.advance();
   },9000);
  }
  // Stop the message timer when this element leaves the page.
  disconnectedCallback(){clearInterval(this.timer);}
+ // Read thoughts through a function, so a reward collected in a menu is not offered again.
+ set source(read){this.read=read;this.paint();}
  // Move to the next home thought and update Pip's expression.
- advance(){this.index=(this.index+1)%thoughts.length;this.paint();}
- // Render the current thought and matching generated Pip expression.
- paint(){const [mood,text]=thoughts[this.index];this.querySelector('.pip-home-bird').innerHTML=pipMarkup(mood,100);this.querySelector('.pip-home-thought').innerHTML=escapeHtml(text);}
+ advance(){this.index++;this.paint();}
+ // Show the current thought, with a button when there is somewhere to go.
+ paint(){
+  const thoughts=this.read?.()??[];if(!thoughts.length)return;
+  const {mood,text,action,label}=thoughts[this.index%thoughts.length];
+  this.querySelector('.pip-home-bird').innerHTML=pipMarkup(mood,100);
+  this.querySelector('.pip-home-bubble').innerHTML=`<span class="pip-home-thought">${escapeHtml(text)}</span>${action?`<button class="pip-home-go primary" data-action="${action}">${label}</button>`:''}`;
+ }
 }
 customElements.define('pip-home',PipHome);
