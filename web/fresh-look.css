@@ -2849,7 +2849,7 @@
   max-width:none !important;
   max-height:none !important;
   margin:auto !important;
-  padding:44px 52px 34px !important;
+  padding:44px 52px 50px !important;
   box-sizing:border-box !important;
   border:0 !important;
   background:url('assets/wood/panel.png') center/100% 100% no-repeat !important;
@@ -2899,6 +2899,46 @@
   min-width:200px !important;
   min-height:52px !important;
   font:800 21px/1 var(--font-display) !important;
+ }
+ /* Table view: the painted cloth sits in a carved wooden rail. Both keep their own size, never stretched. */
+ body.playing:not(.scenic-play) .landscape{
+  background:radial-gradient(ellipse at 50% 35%,#0000 40%,#0000008c),url(assets/tables/wood.webp) 0 0/420px 420px,#5b3015 !important;
+  background-blend-mode:normal,hard-light,normal !important;
+ }
+ body.playing:not(.scenic-play) .landscape .chapter-decor{
+  display:none !important;
+ }
+ body.playing:not(.scenic-play) .board-shell.painted-table{
+  border-radius:24px !important;
+  box-shadow:0 0 0 3px #2a1407,0 0 0 9px #8a5226,0 0 0 11px #d9a257,0 0 0 13px #2a1407,0 8px 22px 12px #0009 !important;
+ }
+ body.playing:not(.scenic-play) .board-shell.painted-table>.effects{
+  left:186px !important;
+  top:20px !important;
+ }
+ /* Room for the whole chip; its lower edge used to be cut off. */
+ body.playing .board-shell>.effects{
+  height:34px !important;
+  min-height:34px !important;
+ }
+ /* Scene pictures fill their frames, without bars at the sides. */
+ .activity-scene{
+  object-fit:cover !important;
+ }
+ /* Tip buttons and the round travel button use the same wood and leaf pieces as the rest. */
+ html body>.bird-guide .guide-actions button:not(.info-button){
+  min-width:112px !important;
+  min-height:46px !important;
+  padding:4px 14px !important;
+  border:0 solid #0000 !important;
+  border-image:var(--leaf) 78 fill / 15px stretch !important;
+  background:none !important;
+  box-shadow:none !important;
+  color:#fff !important;
+  text-shadow:0 2px 2px #24450c !important;
+ }
+ #app .map-controls button.map-travel{
+  box-shadow:none !important;
  }
 }
 /* Motion stays outside the layer so that reduced motion can switch it off. */

@@ -26,7 +26,12 @@ in Travel Hub and on its postcard. No 4,800 separate bitmap files are claimed.
 
 event-icons.png: transparent 8x4 atlas, 32 new event/helper icons.
 sticker-atlas.png: original 10x10 collectible tile painting.
-card-tables.png: 4x4 atlas of sixteen uncluttered playing surfaces.
+tables/: six seamless cloth and wood tiles, and transparent corner ornaments cut from
+the earlier table paintings. table-art.mjs paints each card table from them at the size
+it is shown, so a table is never stretched.
+maps/: one 960x6200 mural for each chapter from 2 to 100. scenes/: eight 1440x1440
+side-mode paintings. Both were enlarged four times from the original sheets with
+Real-ESRGAN (x4plus-anime model, BSD-3-Clause). The model is not part of the game.
 chapter-worlds.png: original 4x4 destination overview artwork.
 
 

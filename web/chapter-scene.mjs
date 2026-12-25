@@ -1,4 +1,4 @@
-import {chapterPicture,tableStyle} from './chapter-worlds.mjs';
+import {chapterPicture} from './chapter-worlds.mjs';
 export const environments=['spring-village','snow-village','autumn-orchard','moonlit-garden','lavender-valley','tropical-cove','desert-oasis','cherry-garden','enchanted-forest','festival-garden'];
 // Deterministic chapter scenery, independent of the deck RNG and save state.
 export function chapterScene(chapter){

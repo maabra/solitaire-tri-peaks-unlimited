@@ -34,7 +34,7 @@ MP16/18/19/21/22 codes retain their old generation and pacing. Existing active
 hands resume their stored board; restarting that board preserves its generation.
 New hands use MP24. Existing discoveries, inventory, collections and rewards remain.
 
-Nine independent original paintings in mode-worlds.png give bonus gardens, balloon
+Nine independent original paintings in assets/scenes give bonus gardens, balloon
 flights, ticket trails, regatta, diamond caverns, spade gardens, gold courtyards,
 endless meadows and Gem Garden distinct scenery. Mode badges show where you are.
 Automatic tables match the mode; manually selected earned tables take precedence.
