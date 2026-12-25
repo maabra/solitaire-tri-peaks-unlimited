@@ -27,8 +27,8 @@
 }
 #dialog[data-place=picnic] .panel-heading h2 {font-size:26px}
 .picnic-summary {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:6px 0 16px}
-.picnic-summary p {margin:0;font-size:14px;color:#735747}
-.picnic-summary>span {font-size:12px;color:#806754}
+.picnic-summary p {margin:0;font-size:17px;color:#735747}
+.picnic-summary>span {font-size:16px;color:#806754}
 .picnic-tasks {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .picnic-task {
  min-width:0;display:grid;grid-template-rows:auto auto auto 1fr auto;gap:8px;
@@ -38,23 +38,23 @@
 .picnic-task.is-ready {border-color:#94b566;background:#fffdef}
 .picnic-task-heading {display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center;gap:9px;min-height:42px}
 .picnic-task-heading h3 {margin:0;color:#674d45;font-size:17px;line-height:1.3}
-.picnic-task-status {justify-self:start;border-radius:12px;background:#f0e5cd;padding:4px 9px;font-size:11px;color:#826c52}
+.picnic-task-status {justify-self:start;border-radius:12px;background:#f0e5cd;padding:4px 9px;font-size:15px;color:#826c52}
 .picnic-task.is-ready .picnic-task-status {background:#dcebc0;color:#3d652c}
 .picnic-progress {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px}
 .picnic-progress progress {width:100%;height:10px;min-width:0;margin:0;border:0;border-radius:8px;box-shadow:none;accent-color:#78ac44;overflow:hidden}
 .picnic-progress progress::-webkit-progress-bar {background:#e7dfc9;border-radius:8px}
 .picnic-progress progress::-webkit-progress-value {background:#87b84c;border-radius:8px;box-shadow:none}
-.picnic-progress small {font-size:12px;white-space:nowrap;color:#735747}
+.picnic-progress small {font-size:16px;white-space:nowrap;color:#735747}
 .picnic-reward {display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #e7d8b8;padding-top:8px}
-.picnic-reward>small {font-size:12px;color:#806754}
-.picnic-reward>div {display:flex;align-items:center;gap:10px;font-size:13px}
-#modal .picnic-claim {width:100%;min-height:40px;margin:0;padding:8px 12px;font-size:14px}
+.picnic-reward>small {font-size:16px;color:#806754}
+.picnic-reward>div {display:flex;align-items:center;gap:10px;font-size:16px}
+#modal .picnic-claim {width:100%;min-height:40px;margin:0;padding:8px 12px;font-size:17px}
 #modal .picnic-claim:disabled {opacity:1;background:#ede5d5;color:#938675;border-color:#d0c6b3;box-shadow:0 3px #b8ad9b;text-shadow:none;cursor:default}
-.picnic-footnote {margin:12px 0 0;text-align:center;font-size:12px;color:#806754}
+.picnic-footnote {margin:12px 0 0;text-align:center;font-size:16px;color:#806754}
 .event-missions>.related-places {display:none}
 .picnic-complete {grid-column:1/-1;text-align:center;padding:36px 24px;max-width:500px;margin:auto}
 .picnic-complete h3 {font-size:24px;margin:12px 0}
-.picnic-complete p {font-size:14px;line-height:1.5}
+.picnic-complete p {font-size:17px;line-height:1.5}
 @container dialog (max-width:740px) {
  .picnic-tasks {grid-template-columns:1fr;gap:12px}
  .picnic-task {grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;min-height:0;gap:10px 14px;padding:14px}
@@ -77,7 +77,7 @@
 /* Keep a clear route back to earning progress, including after all six claims. */
 #dialog .picnic-footer{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:8px}
 .picnic-footer .picnic-footnote{margin:0;text-align:left}
-.picnic-footer>button{min-height:36px;font-size:12px;padding:7px 14px;flex:none}
+.picnic-footer>button{min-height:36px;font-size:16px;padding:7px 14px;flex:none}
 
 @container dialog (max-width:740px){#dialog[data-frame=menu][data-place=picnic] #modal{padding:60px 54px 68px!important}}
 @container dialog (max-width:450px){#dialog[data-place=picnic] .menu-navigation{padding-left:0!important;padding-right:40px!important}#dialog[data-place=picnic] .menu-navigation .shell-close{right:0!important}#dialog[data-place=picnic] .menu-parent{display:none}.picnic-footer{flex-wrap:wrap}}

@@ -15,10 +15,23 @@ export async function chapterPicture(chapter){
  const promise=paint(chapter);cache.set(chapter,promise);if(cache.size>4)cache.delete(cache.keys().next().value);
  try{return await promise;}catch(e){cache.delete(chapter);throw e;}
 }
+// Find the painting that holds this chapter, and its column there.
+async function chapterAtlas(chapter){
+ const index=collectionIndex(chapter),extra=index>=51,local=extra?index-51:index;
+ return {image:await load('assets/'+(extra?'portrait-extra-':'portrait-worlds-')+String(Math.floor(local/3)).padStart(2,'0')+'.png'),column:local%3};
+}
+// Crop a landscape view at the painting's own resolution; the tiny travel thumbnail is too coarse here.
+export async function chapterPostcard(chapter){
+ if(collectionIndex(chapter)===0)return 'assets/story-meadow.png';
+ const {image,column}=await chapterAtlas(chapter),sw=image.width/3,width=Math.floor(sw)-4,height=Math.round(width*2/3),canvas=document.createElement('canvas');
+ canvas.width=width*2;canvas.height=height*2;const c=canvas.getContext('2d');c.imageSmoothingQuality='high';
+ c.drawImage(image,column*sw+2,Math.round(image.height*.12),width,height,0,0,canvas.width,canvas.height);
+ return canvas.toDataURL('image/jpeg',.92);
+}
 // Use the same centered portrait crop for both the mural and its terrain route.
 // A wider crop or a different aspect ratio would put the road over the wrong scenery.
 async function paint(chapter){
- const index=collectionIndex(chapter),extra=index>=51,local=extra?index-51:index,asset=Math.floor(local/3),column=local%3,image=await load('assets/'+(extra?'portrait-extra-':'portrait-worlds-')+String(asset).padStart(2,'0')+'.png');
+ const {image,column}=await chapterAtlas(chapter);
  const canvas=document.createElement('canvas');canvas.width=384;canvas.height=2480;const c=canvas.getContext('2d'),sw=image.width/3,sx=column*sw;
  // A complete portrait mural, no hue filters, mirrored copies or wide-image stretch.
  const sourceWidth=Math.min(sw-2,image.height*canvas.width/canvas.height);c.drawImage(image,sx+(sw-sourceWidth)/2,0,sourceWidth,image.height,0,0,canvas.width,canvas.height);

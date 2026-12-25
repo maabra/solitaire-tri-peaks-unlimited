@@ -17,3 +17,14 @@ styles. It sits in a cascade layer; the note at the top of the file explains why
   hand. It reads saved progress and never grants a reward.
 - `game-frame.mjs`: on touch screens narrower than 1280 pixels, the page asks for a wider layout
   viewport, so a sideways phone shows the whole game. Upright phones are asked to turn.
+- `game-menu.mjs`: the Menu button's page. Every option in the game has a tile here, with its name
+  spelled out. A new place to visit needs a tile, and its action needs a case in `act()`; the test
+  checks this.
+- `stock-pile.mjs`: the curved draw pile. One function places a card at a given depth; the still pile and
+  the slide forward after each draw both use it.
+
+Readability rules, for players over 50: no text below 15 pixels in the 1280 × 720 scene, dark brown
+on parchment or cream on wood, a 20-pixel margin around the scene, and one gold star (`stars`).
+
+Icon sheets: each picture must sit wholly inside its own cell. Art that crosses a cell edge is cut
+off there and leaves a stray mark beside its neighbour.

@@ -9,12 +9,12 @@ h1,h2,h3,.brand>span,.story-play,.result-total,.lives-total b{font-family:var(--
 h1,h2,h3,p,strong,small{overflow-wrap:break-word;word-break:normal}
 button{overflow-wrap:normal;word-break:normal}
 .meta,small{font-weight:650;line-height:1.45}
-.eyebrow{font-size:10px;letter-spacing:1.8px;font-weight:900}
+.eyebrow{font-size:15px;letter-spacing:1.8px;font-weight:900}
 .card{font-family:var(--font-ui);font-variant-numeric:lining-nums}
 .story-node,.resource-badge,.goal-progress strong,.volume-control output{font-variant-numeric:tabular-nums}
-.brand>span{font-size:28px}.brand small{font-family:var(--font-ui);letter-spacing:1.5px;font-size:9px}
-.tool-name{font-size:11px;font-weight:900;line-height:1.25}
-@container game (max-width:700px){.brand>span{font-size:22px}.brand small{font-size:8px}.meta{font-size:12px}}
+.brand>span{font-size:28px}.brand small{font-family:var(--font-ui);letter-spacing:1.5px;font-size:15px}
+.tool-name{font-size:15px;font-weight:900;line-height:1.25}
+@container game (max-width:700px){.brand>span{font-size:22px}.brand small{font-size:8px}.meta{font-size:16px}}
 
 /* Baloo has generous ascenders/descenders; leave their full line box visible. */
 h1,h2,h3,.panel-heading h2,#context-help h2,#app .chapter-ribbon h1{line-height:1.4!important}

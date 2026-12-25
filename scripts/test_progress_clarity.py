@@ -19,7 +19,7 @@ async def main():
   await page.locator('.shell-close').click();await page.locator('.map-dock [data-action="ev:customize"]').click()
   assert '35 / 100' in await page.locator('.skin-card').first.inner_text()
   assert await page.locator('.map-dock [data-action="ev:customize"] [data-icon=studio]').count()==1
-  assert await page.evaluate("async()=>{const {gameIcon}=await import('./game-art.mjs');return ['bookmark','dealCode','dice','seed','pairs','studio','mapRoute','cardProgress','ratingStar','streak','pipGuide','ruleBook'].every(n=>gameIcon(n).includes('data-icon=\"'+n+'\"'))}")
+  assert await page.evaluate("async()=>{const {gameIcon}=await import('./game-art.mjs');return ['bookmark','dealCode','dice','seed','pairs','studio','mapRoute','cardProgress','streak','pipGuide','ruleBook'].every(n=>gameIcon(n).includes('data-icon=\"'+n+'\"'))}")
   assert not errors,errors;await b.close()
  print('PASS: accurate bingo and chapter-design counts, no horizontal clipping at three sizes, distinct purpose-specific icons.')
 asyncio.run(main())

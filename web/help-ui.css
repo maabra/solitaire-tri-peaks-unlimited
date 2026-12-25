@@ -8,9 +8,9 @@
 .help-steps{display:flex;align-items:center;justify-content:center;gap:5px;margin:12px -5px 18px}
 .help-step{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 5px 10px;border:2px solid #efce9a;border-radius:18px;background:linear-gradient(#fffdf2,#f9e5bb);box-shadow:0 4px #d0a48055}
 .help-step>.game-icon{filter:drop-shadow(0 3px #a1795544)}
-.help-step strong{font:800 11px/1.3 var(--font-ui);color:#754463;overflow-wrap:break-word}
+.help-step strong{font:800 15px/1.3 var(--font-ui);color:#754463;overflow-wrap:break-word}
 .help-step-arrow{flex:none;color:#b77664;font:bold 27px var(--font-ui)}
-#context-help .help-rule{max-width:360px;margin:16px auto 20px;font:700 14px/1.5 var(--font-ui);color:#78536a}
+#context-help .help-rule{max-width:360px;margin:16px auto 20px;font:700 17px/1.5 var(--font-ui);color:#78536a}
 #context-help .help-done{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:150px;padding:12px 25px;border:3px solid #efffbc;border-radius:28px;background:linear-gradient(#b7ef67,#6ccb2e 48%,#42af1e 50%,#6cc83b);box-shadow:inset 0 2px #fff9,0 5px #698a3a;color:#fffce4;text-shadow:0 2px #497e31;font:900 20px var(--font-ui)}
 @keyframes help-art-pop{from{transform:scale(.5) rotate(-18deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
-@container game (max-width:380px){#context-help.context-help{padding:18px 14px!important;border-width:5px}.help-step{padding:9px 3px}.help-step strong{font-size:10px}.help-step .game-icon{width:35px;height:35px}.help-step-arrow{font-size:21px}#context-help .help-art{width:112px;height:100px}#context-help .help-art>.game-icon{width:82px;height:82px}#context-help .help-rule{font-size:13px}}
+@container game (max-width:380px){#context-help.context-help{padding:18px 14px!important;border-width:5px}.help-step{padding:9px 3px}.help-step strong{font-size:15px}.help-step .game-icon{width:35px;height:35px}.help-step-arrow{font-size:21px}#context-help .help-art{width:112px;height:100px}#context-help .help-art>.game-icon{width:82px;height:82px}#context-help .help-rule{font-size:16px}}

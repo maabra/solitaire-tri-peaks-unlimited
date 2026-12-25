@@ -22,7 +22,7 @@
  grid-column:2;grid-row:1;align-self:end;margin:0;font-size:16px;line-height:1.3;
 }
 :is(body,#app,#dialog) .bird-guide[data-guide-frame] .guide-copy>p {
- grid-column:2;grid-row:2;margin:0;font-size:13px;line-height:1.4;
+ grid-column:2;grid-row:2;margin:0;font-size:16px;line-height:1.4;
 }
 :is(body,#app,#dialog) .bird-guide[data-guide-frame] .guide-places {
  grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
@@ -31,13 +31,13 @@
  scrollbar-color:#b18a51 #f7e6bf;scrollbar-gutter:stable;
 }
 :is(body,#app,#dialog) .bird-guide[data-guide-frame] .guide-places button {
- min-height:76px;min-width:0;padding:8px 4px;font-size:12px;line-height:1.2;gap:5px;
+ min-height:76px;min-width:0;padding:8px 4px;font-size:16px;line-height:1.2;gap:5px;
 }
 :is(body,#app,#dialog) .bird-guide[data-guide-frame] .guide-actions {
  grid-column:1/-1;grid-row:auto;display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:4px 0 0;
 }
 :is(body,#app,#dialog) .bird-guide[data-guide-frame] .guide-actions button {
- min-height:36px;padding:7px 13px;font-size:12px;
+ min-height:36px;padding:7px 13px;font-size:16px;
 }
 body .bird-guide[data-guide-frame]:not(.in-panel):not(.in-play) {
  width:352px;max-width:352px;max-height:480px;right:26px;bottom:104px;
@@ -70,8 +70,8 @@ body .bird-guide[data-guide-frame]:not(.in-panel):not(.in-play) {
 #app .bird-guide[data-guide-frame].in-play[data-guide-panel=lesson]>.pip-sprite {
  width:42px;height:42px;
 }
-#app .bird-guide[data-guide-frame].in-play[data-guide-panel=lesson] .guide-copy>strong {font-size:14px}
-#app .bird-guide[data-guide-frame].in-play[data-guide-panel=lesson] .guide-copy>p {font-size:12px}
+#app .bird-guide[data-guide-frame].in-play[data-guide-panel=lesson] .guide-copy>strong {font-size:17px}
+#app .bird-guide[data-guide-frame].in-play[data-guide-panel=lesson] .guide-copy>p {font-size:16px}
 #app .bird-guide[data-guide-frame].in-play[data-guide-panel=places] {
  position:fixed;left:auto;right:26px;top:auto;bottom:104px;width:352px;max-height:480px;
 }
