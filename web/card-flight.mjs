@@ -1,9 +1,10 @@
+import {sceneRect} from './scene-space.mjs';
 import {motion} from './motion.mjs';
 // Screen rectangles must be converted to the centered game's coordinates.
 // The flight is decoration only: it never blocks the next legal move.
 export function flyCard(source,target,{face=source,offset={x:0,y:0},delay=0,kind='play'}={}){
  if(!source||!target)return;
- const a=source.getBoundingClientRect(),b=target.getBoundingClientRect(),stage=document.body.getBoundingClientRect();
+ const a=sceneRect(source),b=sceneRect(target),stage=sceneRect(document.body);
  const style=getComputedStyle(source),w=parseFloat(style.width)||a.width,h=parseFloat(style.height)||a.height;
  const left=a.x+a.width/2-w/2-stage.x+offset.x,top=a.y+a.height/2-h/2-stage.y+offset.y;
  const dx=b.x+b.width/2-(a.x+a.width/2+offset.x),dy=b.y+b.height/2-(a.y+a.height/2+offset.y);

@@ -1,3 +1,4 @@
+import {sceneRect} from './scene-space.mjs';
 import {motion} from './motion.mjs';
 import {gameIcon} from './game-art.mjs';
 // Check motion preferences before starting a presentation sequence.
@@ -5,7 +6,7 @@ const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||docume
 // Animate an already-earned reward from its source toward the wallet; do not grant it here.
 export async function flyReward(from,to,icon='coins',count=6){
  if(!from||!to||reduced())return;
- const a=from.getBoundingClientRect(),b=to.getBoundingClientRect();
+ const a=sceneRect(from),b=sceneRect(to);
  await Promise.all(Array.from({length:Math.min(count,8)},async(_,i)=>{
   const el=document.createElement('span');el.className='reward-flight';el.innerHTML=gameIcon(icon,32);el.style.left=a.x+a.width/2-16+'px';el.style.top=a.y+a.height/2-16+'px';document.body.append(el);
   try{await el.animate([{transform:'translate(0,0) scale(.6)',opacity:0},{transform:`translate(${(i-3)*16}px,-45px) scale(1.2)`,opacity:1,offset:.25},{transform:`translate(${b.x+b.width/2-a.x-a.width/2}px,${b.y+b.height/2-a.y-a.height/2}px) scale(.65)`,opacity:1}],{duration:motion.reward,delay:i*motion.rewardStagger,easing:'ease-in-out'}).finished;}catch{/* Cancellation only skips decoration. */}finally{el.remove();}

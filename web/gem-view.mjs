@@ -1,3 +1,4 @@
+import {sceneRect} from './scene-space.mjs';
 import {gemMarkup} from './gem-art.mjs';
 const colors=['#bc6a74','#6e8fbb','#edb95d','#75a87e','#a481b4','#77b7bc'];
 const icons=['♥','◆','✦','✿','●','⬟'];
@@ -11,7 +12,7 @@ export async function animateGemMatch(grid,first,second,frames,finalCells,reduce
  // Read the rendered jewel cells needed to apply an animation frame.
  const cells=values=>values.forEach((v,i)=>{buttons[i].innerHTML=gemMarkup(v);buttons[i].style.background=`linear-gradient(145deg,${colors[v]},${colors[v]}cc)`});
  buttons.forEach(b=>{b.disabled=true;b.classList.remove('found','selected')});
- const rects=buttons.map(b=>b.getBoundingClientRect()),box=grid.getBoundingClientRect(),base={x:box.x+grid.clientLeft,y:box.y+grid.clientTop,width:grid.clientWidth,height:grid.clientHeight};
+ const rects=buttons.map(b=>sceneRect(b)),box=sceneRect(grid),base={x:box.x+grid.clientLeft,y:box.y+grid.clientTop,width:grid.clientWidth,height:grid.clientHeight};
  let matched=[];
  for(const frame of frames){
   if(!grid.isConnected)return;

@@ -1,3 +1,4 @@
+import {sceneRect} from './scene-space.mjs';
 import {gameWidth,gameHeight} from './game-frame.mjs';
 // Fit a hand once per viewport, never from its changing score/effects/helper state.
 export class PlayViewport {
@@ -10,7 +11,7 @@ export class PlayViewport {
   if(this.hand!==hand||this.viewport!==viewport){
    this.hand=hand;this.viewport=viewport;
    root.style.zoom='';root.style.width='';root.style.maxWidth='';shell.style.minHeight='';if(tools)tools.style.minHeight='';
-   const height=shell.getBoundingClientRect().height,toolsHeight=tools?.getBoundingClientRect().height??0;
+   const height=sceneRect(shell).height,toolsHeight=sceneRect(tools)?.height??0;
    const scale=1;
    this.layout={scale,height,toolsHeight};
   }

@@ -1,3 +1,4 @@
+import {sceneRect} from './scene-space.mjs';
 import {flyCard} from './card-flight.mjs';
 import {motion} from './motion.mjs';
 import {openStock,updateStock} from './stock-pile.mjs';
@@ -8,7 +9,7 @@ import {openStock,updateStock} from './stock-pile.mjs';
 export function patchBoard(host,markup,incremental,reduced,effect=null){
  const template=document.createElement('template');template.innerHTML=markup;
  const board=host.querySelector('.board'),next=template.content;
- if(!incremental||!board){host.replaceChildren(next);openStock(host,reduced);if(!reduced){const stock=host.querySelector('[data-action="draw"]')?.getBoundingClientRect();if(stock)for(const [i,card]of [...host.querySelectorAll('.board .card')].entries()){const to=card.getBoundingClientRect(),dx=stock.x+stock.width/2-to.x-to.width/2,dy=stock.y+stock.height/2-to.y-to.height/2,angle=card.style.getPropertyValue('--angle')||'0deg';card.animate([{transform:`translate(${dx}px,${dy}px) rotate(-8deg) scale(.8)`,opacity:0},{transform:`translate(${dx*.8}px,${dy*.8}px) rotate(-5deg) scale(.9)`,opacity:1,offset:.15},{transform:`translate(0,0) rotate(${angle}) scale(1)`,opacity:1}],{duration:motion.deal,delay:Math.min(i,32)*motion.dealStagger,easing:'cubic-bezier(.2,.7,.3,1)',fill:'backwards'})}}return}
+ if(!incremental||!board){host.replaceChildren(next);openStock(host,reduced);if(!reduced){const stock=sceneRect(host.querySelector('[data-action="draw"]'));if(stock)for(const [i,card]of [...host.querySelectorAll('.board .card')].entries()){const to=sceneRect(card),dx=stock.x+stock.width/2-to.x-to.width/2,dy=stock.y+stock.height/2-to.y-to.height/2,angle=card.style.getPropertyValue('--angle')||'0deg';card.animate([{transform:`translate(${dx}px,${dy}px) rotate(-8deg) scale(.8)`,opacity:0},{transform:`translate(${dx*.8}px,${dy*.8}px) rotate(-5deg) scale(.9)`,opacity:1,offset:.15},{transform:`translate(0,0) rotate(${angle}) scale(1)`,opacity:1}],{duration:motion.deal,delay:Math.min(i,32)*motion.dealStagger,easing:'cubic-bezier(.2,.7,.3,1)',fill:'backwards'})}}return}
 
  const oldTableauCount=board.children.length;
  const oldScore=Number(host.querySelector('.run-stat:last-child strong')?.textContent)||0;
@@ -17,7 +18,7 @@ export function patchBoard(host,markup,incremental,reduced,effect=null){
  board.style.cssText=fresh.style.cssText;board.className=fresh.className;
  for(const card of [...board.children])if(!fresh.querySelector(`[data-action="${card.dataset.action}"]`)){
   if(!reduced)flyCard(card,host.querySelector('.hand-row .pile:nth-child(3) .card'));
-  if(!reduced&&nextScore>oldScore){const r=card.getBoundingClientRect(),label=document.createElement('span');label.className='card-score-flight';label.textContent='+'+(nextScore-oldScore);label.style.left=r.x+'px';label.style.top=r.y+'px';document.body.append(label);label.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-45px)',opacity:0}],{duration:motion.score}).finished.catch(()=>{}).finally(()=>label.remove());}
+  if(!reduced&&nextScore>oldScore){const r=sceneRect(card),label=document.createElement('span');label.className='card-score-flight';label.textContent='+'+(nextScore-oldScore);label.style.left=r.x+'px';label.style.top=r.y+'px';document.body.append(label);label.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-45px)',opacity:0}],{duration:motion.score}).finished.catch(()=>{}).finally(()=>label.remove());}
   card.remove();
  }
  for(const source of fresh.children){let card=board.querySelector(`[data-action="${source.dataset.action}"]`);
