@@ -22,7 +22,8 @@ internal sealed partial class DesktopGameWindow
         try
         {
             // NavigationCompleted can precede the final module's first render.
-            for(int i=0;i<100&&await Eval("!!document.querySelector('.story-node')")!="true";i++)await Task.Delay(50);
+            for(int i=0;i<100&&await Eval("document.body.classList.contains('ready')")!="true";i++)await Task.Delay(50);
+            await Check("!!document.querySelector('.home-scene .title-play')","home loaded");await Shot("00-shared-home");await ClickAction("map");
             await Check("document.querySelectorAll('.story-node').length===100","map loaded");await Shot("01-shared-map");
             await ClickAction("wheel");await Shot("02-shared-wheel");await ClickAction("spinWheel");await Task.Delay(150);await Check("meadowDesktop.profile.WheelSpinsUsed===1","wheel credited once");await ClickAction("close");
             await ClickAction("preview:1");await Shot("03-shared-preview");await ClickAction("level:1");await Check("meadowDesktop.profile.Active.DealtBoard.Generation==='MP26'&&meadowDesktop.profile.Active.DealtBoard.Cards.length===13&&document.querySelectorAll('.board .card').length===13","short opening hand loaded");await Shot("04-shared-cards");

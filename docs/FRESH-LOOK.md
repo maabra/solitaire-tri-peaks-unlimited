@@ -9,8 +9,10 @@ styles. It sits in a cascade layer; the note at the top of the file explains why
   Plaques, boards and panels are nine-sliced with `border-image`, so a `border` shorthand placed
   after them removes the art.
 - `card-faces.mjs`: vector suits, and the painted Jack, Queen and King.
-- `title-screen.mjs`: the first screen. On a first visit, Play also records permission to save and
-  opens level 1. Later it covers a finished map, and Continue resumes an unfinished hand.
+- `title-screen.mjs`: the first-visit screen. Play turns on saving and opens level 1; a second button
+  plays without saving.
+- The home screen reuses the title's sign and cards. It opens first for returning players and shows
+  Play or Continue, the next prizes, Pip and the places to visit.
 - `next-goals.mjs`: the prize list on the map and win screen, streak praise and the test for a stuck
   hand. It reads saved progress and never grants a reward.
 - `game-frame.mjs`: on touch screens narrower than 1280 pixels, the page asks for a wider layout

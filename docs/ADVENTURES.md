@@ -91,11 +91,13 @@ discards its pending haul.
 
 ## Storage and edge cases
 
-The browser asks for local-saving consent before loading the adventure. A small
-cookie and storage flag remember permission; the full save uses localStorage
-because it exceeds cookie limits. The consent dialog cannot be dismissed to bypass
-permission. No tracking or network save is added. Windows continues using its JSON
-profile and does not display a browser consent prompt.
+On a first visit the title screen says that progress is saved on the device. **Play**
+turns saving on, and **Play without saving** stores nothing at all. The save, one backup
+and the saving flag use localStorage. The game sets no cookies and removes the one that
+versions before 2.6 wrote. Settings can turn saving on later, export the save, or delete
+it for good. No tracking or network save is added. `web/privacy.mjs` holds the privacy
+notice; keep it true when storage or hosting changes. Windows uses its JSON profile, turns
+off WebView2 crash uploads and SmartScreen lookups, and can delete the profile and backup.
 
 Native saves preserve the complete shared schema instead of passing new fields
 through the legacy C# hand model. Atomic replacement and a backup protect saves.

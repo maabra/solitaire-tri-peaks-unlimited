@@ -81,7 +81,7 @@ Cards arc, flip and sparkle into the waste. Blossoms decorate the outside frame;
 
 ## Your adventure stays yours
 
-There are no ads, paid purchases, accounts or online reward requirements. The browser asks permission to save locally. Windows and browser saves are independent; use **Settings → Saved adventure → Export / Import** to move backups between them. Browser progress belongs to its browser and site origin.
+There are no ads, paid purchases, accounts or online reward requirements. On a first visit you choose whether the browser saves your progress. The game uses no cookies or tracking, and **Settings** holds the privacy notice and a button that deletes your save. Windows and browser saves are independent; use **Settings → Saved adventure → Export / Import** to move backups between them. Browser progress belongs to its browser and site origin.
 
 Older saves migrate without losing coins, hearts or helpers. Progress in retained levels stays in place. Retired level records are archived inside the exported save, and earned designs from repeated chapters map to their original art. An unfinished hand beyond level 10,000 continues as an endless hand with its board intact. Invalid saves are rejected; backup recovery and stale-tab checks protect existing progress.
 

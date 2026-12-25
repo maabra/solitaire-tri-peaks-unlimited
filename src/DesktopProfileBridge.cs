@@ -37,4 +37,10 @@ internal static class DesktopProfileBridge
         Validate(json);path??=JsonProfileStore.DefaultPath;Directory.CreateDirectory(Path.GetDirectoryName(path)!);string temp=path+".tmp";File.WriteAllText(temp,json);
         if(File.Exists(path))File.Replace(temp,path,path+".bak");else File.Move(temp,path);
     }
+    // Remove the save together with its backup and any interrupted write.
+    public static void Erase(string? path=null)
+    {
+        path??=JsonProfileStore.DefaultPath;
+        foreach(string file in new[]{path,path+".bak",path+".tmp"})File.Delete(file);
+    }
 }

@@ -1328,38 +1328,6 @@
   text-shadow:0 1px 2px var(--go-ink),0 0 2px var(--go-ink) !important;
  }
  /* Home */
- .home-board{
-  border:4px solid #fff !important;
-  border-image:none !important;
-  border-radius:28px !important;
-  background:linear-gradient(#fffdf6f2,#ffefcff2) !important;
-  box-shadow:0 0 0 3px var(--gold-line),0 10px 24px #2a15084d !important;
-  color:var(--ink-deep) !important;
- }
- .home-intro h1,.home-place-title h2{
-  color:var(--violet-deep) !important;
- }
- .home-intro h1{
-  font-size:42px !important;
- }
- .home-intro .eyebrow,.home-intro .meta,.home-garden small{
-  color:var(--ink-soft) !important;
- }
- .home-intro .actions .story-play{
-  min-height:68px !important;
-  padding:8px 28px !important;
-  font:800 26px/1 var(--font-display) !important;
- }
- .home-welcome .pip-home-bubble{
-  border-color:#ffc83d !important;
-  background:#fff !important;
- }
- .home-welcome .pip-home-thought{
-  color:var(--ink-deep) !important;
- }
- .home-place>button{
-  min-height:42px !important;
- }
  /* Shop */
  #modal .shop article{
   border:3px solid #ffd976 !important;
@@ -1451,7 +1419,7 @@
  }
  /* Carved wood. Painted plates are nine-sliced, so labels stay live text and corners keep shape. */
  :root{--wood:url('assets/wood/plaque-wood.png');--leaf:url('assets/wood/plaque-green.png');--paper:url('assets/wood/plaque-parchment.png');--plum:url('assets/wood/plaque-plum.png')}
- :is(#app,#dialog,#context-help,#title-screen,body>header) button:where(:not(.card,.gem,.story-node,.road-destination,.chapter-gate,.bird-help,.pip-home-chat,.brand,.memory-tile,.hidden-tile,.uncovered,.bingo-cell,.trail-space,.map-icon,.goal-row,.rescue-open,.rescue-option,.event-tile,.album-category,[data-action^="gem:"],[data-action^="hunt:"],[data-action^="bingo:"])){
+ :is(#app,#dialog,#context-help,#title-screen,#privacy-notice,body>header) button:where(:not(.card,.gem,.story-node,.road-destination,.chapter-gate,.bird-help,.pip-home-chat,.brand,.memory-tile,.hidden-tile,.uncovered,.bingo-cell,.trail-space,.map-icon,.goal-row,.rescue-open,.rescue-option,.event-tile,.album-category,[data-action^="gem:"],[data-action^="hunt:"],[data-action^="bingo:"])){
   border:0 solid transparent !important;
   border-image:var(--wood) 78 fill / 15px stretch !important;
   border-radius:12px !important;
@@ -1460,7 +1428,7 @@
   color:#fff6df !important;
   text-shadow:0 2px 2px #2e1606,0 0 3px #2e1606 !important;
  }
- :is(#app,#dialog,#context-help,#title-screen,body>header) button:is(.primary,.story-play,.help-done,.shop-buy,.picnic-claim,[data-action=spinWheel],[data-action=timedWheel],[data-action^=claim],[data-action^=collect]){
+ :is(#app,#dialog,#context-help,#title-screen,#privacy-notice,body>header) button:is(.primary,.story-play,.help-done,.shop-buy,.picnic-claim,[data-action=spinWheel],[data-action=timedWheel],[data-action^=claim],[data-action^=collect]){
   border-image-source:var(--leaf) !important;
   background:none !important;
   box-shadow:0 5px 8px #2a150859 !important;
@@ -1834,12 +1802,6 @@
   box-shadow:0 0 0 2px #d9a650,0 5px 8px #2a150840 !important;
   margin:2px 0 6px !important;
  }
- .home-board{
-  border:0 !important;
-  border-image:url('assets/wood/panel.png') 112 fill / 34px stretch !important;
-  background:none !important;
-  box-shadow:0 8px 18px #2a150859 !important;
- }
  #modal .shop article,#modal .event-hub .event-tile,#modal .album-category{
   border-color:#dcb877 !important;
   background:#fffaf0 !important;
@@ -1918,7 +1880,7 @@
  #title-screen .title-play{
   position:absolute !important;
   left:50% !important;
-  top:548px !important;
+  top:532px !important;
   width:360px !important;
   height:104px !important;
   margin-left:-180px !important;
@@ -1936,15 +1898,263 @@
   margin-top:5px !important;
   font:900 16px/1 var(--font-ui) !important;
  }
- .title-note{
+ .title-foot{
   position:absolute !important;
   left:50% !important;
-  bottom:12px !important;
-  width:900px !important;
-  margin:0 0 0 -450px !important;
-  color:#fff !important;
-  font:800 14px/1.4 var(--font-ui) !important;
-  text-shadow:0 1px 3px #1a0c04,0 0 5px #1a0c04,0 0 3px #1a0c04 !important;
+  bottom:10px !important;
+  width:max-content !important;
+  max-width:1180px !important;
+  translate:-50% 0 !important;
+  display:flex !important;
+  align-items:center !important;
+  gap:12px !important;
+  padding:9px 12px 9px 22px !important;
+  border-radius:26px !important;
+  background:#3a1c0bd9 !important;
+  box-shadow:inset 0 0 0 2px #c98d45 !important;
+ }
+ .title-note{
+  margin:0 !important;
+  color:#fff3d0 !important;
+  font:800 16px/1.3 var(--font-ui) !important;
+ }
+ .title-note:empty{
+  display:none !important;
+ }
+ .title-foot:has(.title-note:empty){
+  padding-left:12px !important;
+ }
+ #title-screen .title-foot button{
+  min-height:38px !important;
+  padding:4px 16px !important;
+  border:0 !important;
+  border-radius:19px !important;
+  background:#fff3d0 !important;
+  color:#4a2812 !important;
+  box-shadow:none !important;
+  font:900 16px/1.2 var(--font-ui) !important;
+  white-space:nowrap !important;
+  text-shadow:none !important;
+ }
+ /* Home: the title scene again, now with prizes and places to go. */
+ body.at-home #app{
+  position:absolute !important;
+  inset:0 !important;
+  width:auto !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-width:none !important;
+  margin:0 !important;
+  padding:0 !important;
+  overflow:hidden !important;
+  border-radius:14px !important;
+ }
+ body.at-home>header .brand{
+  visibility:hidden !important;
+ }
+ .home-scene{
+  position:absolute !important;
+  inset:0 !important;
+  background:url('assets/story-meadow.png') center/cover !important;
+  color:#fff3d0 !important;
+  text-align:center !important;
+ }
+ .home-scene .title-sign{
+  top:44px !important;
+  width:600px !important;
+  height:264px !important;
+  margin-left:-300px !important;
+  padding:90px 40px 0 !important;
+ }
+ .home-scene .title-sign span{
+  font-size:68px !important;
+ }
+ .home-scene .title-sign small{
+  margin-top:10px !important;
+  font-size:18px !important;
+ }
+ .home-scene .title-cards{
+  top:318px !important;
+ }
+ .home-scene .title-play{
+  position:absolute !important;
+  left:50% !important;
+  top:486px !important;
+  width:340px !important;
+  height:100px !important;
+  margin-left:-170px !important;
+  display:grid !important;
+  place-content:center !important;
+  justify-items:center !important;
+  border-image-width:28px !important;
+ }
+ .home-scene pip-home{
+  position:absolute !important;
+  left:34px !important;
+  top:206px !important;
+  width:262px !important;
+  margin:0 !important;
+ }
+ .home-scene .pip-home-chat{
+  flex-direction:column-reverse !important;
+  gap:16px !important;
+ }
+ .home-scene .pip-home-bird,.home-scene .pip-home-bird>.pip-sprite{
+  width:190px !important;
+  height:190px !important;
+ }
+ .home-scene .pip-home-bubble{
+  flex:none !important;
+  width:100% !important;
+  box-sizing:border-box !important;
+  min-height:84px !important;
+  padding:12px 18px !important;
+  border:2px solid #d9a650 !important;
+  background:#fff8e6 !important;
+  box-shadow:0 5px 10px #2a150859 !important;
+  text-align:center !important;
+ }
+ .home-scene .pip-home-bubble::before{
+  left:50% !important;
+  top:auto !important;
+  bottom:-10px !important;
+  margin-left:-8px !important;
+  rotate:-45deg !important;
+  background:#fff8e6 !important;
+  border-color:#d9a650 !important;
+ }
+ .home-scene .pip-home-bubble small{
+  display:none !important;
+ }
+ .home-scene .pip-home-thought{
+  color:#4a2812 !important;
+  font:800 17px/1.35 var(--font-ui) !important;
+ }
+ .home-scene>.next-goals{
+  position:absolute !important;
+  right:26px !important;
+  top:104px !important;
+  width:290px !important;
+  border:0 !important;
+  border-image:url('assets/wood/panel.png') 112 fill / 32px stretch !important;
+  background:none !important;
+  padding:26px 24px 24px !important;
+ }
+ .home-links{
+  position:absolute !important;
+  left:50% !important;
+  bottom:14px !important;
+  width:max-content !important;
+  translate:-50% 0 !important;
+  display:flex !important;
+  gap:34px !important;
+ }
+ .home-links .map-icon{
+  display:grid !important;
+  height:auto !important;
+  align-content:start !important;
+  justify-items:center !important;
+  width:104px !important;
+  min-height:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  background:none !important;
+  box-shadow:none !important;
+ }
+ .home-links .map-icon>.game-icon{
+  width:76px !important;
+  height:76px !important;
+  padding:16px !important;
+  box-sizing:border-box !important;
+  background:url('assets/wood/medal-parchment.png') center/100% 100% no-repeat !important;
+  filter:drop-shadow(0 4px 4px #2a150880) !important;
+ }
+ .home-links .map-icon>span:last-child{
+  margin-top:-6px !important;
+  padding:4px 12px !important;
+  border-radius:12px !important;
+  background:#4a2812 !important;
+  box-shadow:inset 0 0 0 1px #d9a650 !important;
+  color:#fff3d0 !important;
+  font:900 15px/1.1 var(--font-ui) !important;
+  white-space:nowrap !important;
+ }
+ .home-links .map-icon:is(:hover,:focus-visible)>.game-icon{
+  filter:brightness(1.12) drop-shadow(0 6px 6px #2a150880) !important;
+ }
+ #app .home-privacy{
+  position:absolute !important;
+  right:20px !important;
+  bottom:18px !important;
+  min-height:38px !important;
+  padding:4px 16px !important;
+  border:0 !important;
+  border-image:none !important;
+  border-radius:19px !important;
+  background:#3a1c0bd9 !important;
+  box-shadow:inset 0 0 0 2px #c98d45 !important;
+  color:#fff3d0 !important;
+  font:900 15px/1.2 var(--font-ui) !important;
+ }
+ /* Privacy notice */
+ #privacy-notice{
+  position:fixed !important;
+  inset:0 !important;
+  width:860px !important;
+  height:650px !important;
+  max-width:none !important;
+  max-height:none !important;
+  margin:auto !important;
+  padding:44px 52px 34px !important;
+  box-sizing:border-box !important;
+  border:0 !important;
+  background:url('assets/wood/panel.png') center/100% 100% no-repeat !important;
+  color:#4a2812 !important;
+  font:700 17px/1.45 var(--font-ui) !important;
+  text-align:left !important;
+ }
+ #privacy-notice[open]{
+  display:flex !important;
+  flex-direction:column !important;
+  gap:12px !important;
+ }
+ #privacy-notice::backdrop{
+  background:#1a0c0499 !important;
+ }
+ #privacy-notice h2{
+  margin:0 !important;
+  color:#5f2f12 !important;
+  font:800 34px/1.1 var(--font-display) !important;
+  text-align:center !important;
+ }
+ #privacy-notice h3{
+  margin:14px 0 3px !important;
+  color:#5f2f12 !important;
+  font:800 21px/1.2 var(--font-display) !important;
+ }
+ #privacy-notice p{
+  margin:0 0 6px !important;
+  color:#4a2812 !important;
+  font-size:17px !important;
+ }
+ #privacy-notice a{
+  color:#2f5f10 !important;
+  text-decoration:underline !important;
+ }
+ .privacy-text{
+  flex:1 !important;
+  min-height:0 !important;
+  overflow:auto !important;
+  padding:0 14px 0 4px !important;
+ }
+ #privacy-notice .privacy-lead{
+  font-weight:900 !important;
+ }
+ #privacy-notice .privacy-close{
+  align-self:center !important;
+  min-width:200px !important;
+  min-height:52px !important;
+  font:800 21px/1 var(--font-display) !important;
  }
 }
 /* Motion stays outside the layer so that reduced motion can switch it off. */
@@ -1954,12 +2164,12 @@
 @keyframes title-drop{0%{transform:translateY(-120%)}65%{transform:translateY(14px)}100%{transform:none}}
 @keyframes title-deal{0%{transform:translateY(420px) scale(.6);opacity:0}100%{transform:none;opacity:1}}
 @keyframes title-hop{50%{transform:translateY(-12px)}}
-.title-sign{animation:title-drop .7s ease-out both}
-.title-card{animation:title-deal .5s calc(.45s + var(--i)*.09s) cubic-bezier(.2,.8,.3,1) both}
+:is(#title-screen,.arriving) .title-sign{animation:title-drop .7s ease-out both}
+:is(#title-screen,.arriving) .title-card{animation:title-deal .5s calc(.45s + var(--i)*.09s) cubic-bezier(.2,.8,.3,1) both}
 .title-pip{animation:title-hop 1.8s ease-in-out infinite}
 .streak-cheer{animation:streak-cheer 1s ease-out both}
 body:not(.reduced) #app .map-controls .story-play,.title-play{animation:play-glow 2.2s ease-in-out infinite}
 body:not(.reduced) .goal-row.is-ready>.game-icon{animation:ready-wiggle 2.8s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){
- body:not(.reduced) #app .map-controls .story-play,.title-play,.title-card,.title-pip,.title-sign,body:not(.reduced) .goal-row.is-ready>.game-icon,.streak-cheer{animation:none}
+ body:not(.reduced) #app .map-controls .story-play,.title-play,:is(#title-screen,.arriving) .title-card,.title-pip,:is(#title-screen,.arriving) .title-sign,body:not(.reduced) .goal-row.is-ready>.game-icon,.streak-cheer{animation:none}
 }
